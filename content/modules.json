@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "title": "SQL Funnels & Core Metrics",
+    "subtitle": "Master PostgreSQL/DuckDB, aggregations, joins, funnels, and cohort retention.",
+    "sessionsCount": 10
+  },
+  {
+    "id": 2,
+    "title": "Python EDA & Growth Metrics",
+    "subtitle": "Pandas, data cleaning, cohort calculations, and visual growth curves.",
+    "sessionsCount": 10
+  },
+  {
+    "id": 3,
+    "title": "A/B Testing & Experimentation",
+    "subtitle": "Hypothesis testing, sample size, p-values, and statistical significance.",
+    "sessionsCount": 10
+  },
+  {
+    "id": 4,
+    "title": "Portfolio Piece 1: SaaS Dashboard",
+    "subtitle": "Build a SaaS metrics SQL database, queries, and visual dashboard.",
+    "sessionsCount": 10
+  },
+  {
+    "id": 5,
+    "title": "Portfolio Pieces 2 & 3 + Resume",
+    "subtitle": "Funnel audit deck, A/B test report, and impact-driven analytics resume.",
+    "sessionsCount": 10
+  },
+  {
+    "id": 6,
+    "title": "Outreach & Interview Engine",
+    "subtitle": "Targeting startups, cold emails, LinkedIn outreach, and SQL/metrics interviews.",
+    "sessionsCount": 10
+  }
+]
