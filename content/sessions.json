@@ -195,289 +195,289 @@
   {
     "id": 9,
     "module": 2,
-    "title": "Setting Up SQL Environment & Local DuckDB",
-    "why": "Product analysts query databases directly. Setting up DuckDB or SQLite gives you an instant offline playground without complex cloud servers.",
+    "title": "Querying Event Logs & Schema Exploration with DuckDB",
+    "why": "Product analysts ingest raw CSV logs into DuckDB to inspect user schemas, record counts, and data types before analysis.",
     "learn": {
-      "title": "DuckDB Getting Started Guide",
-      "url": "https://duckdb.org/docs/api/cli",
+      "title": "DuckDB CSV Import Documentation",
+      "url": "https://duckdb.org/docs/data/csv",
       "verify": true
     },
     "do": [
-      "Download and install DuckDB CLI or use Python's built-in sqlite3.",
-      "Download the sample e-commerce dataset CSV from GitHub.",
-      "Import the CSV into a local DuckDB table named `events`."
+      "Open DuckDB and load `/data/output/users.csv` and `/data/output/events.csv` into temporary tables.",
+      "Write a query to check total row counts for both users and events datasets.",
+      "Inspect column names and data types using `DESCRIBE users;`."
     ],
-    "done": "You can run `SELECT COUNT(*) FROM events;` and see a non-zero row count.",
+    "done": "Verified row counts (20,000 users, 34,143 events) and table schemas in your local DuckDB instance.",
     "hints": [
-      "If DuckDB CLI seems hard, write a 5-line Python script using `import sqlite3; conn = sqlite3.connect('shop.db')`.",
-      "Ensure your CSV file path has no spaces or special characters.",
-      "Check column headers with `.headers on` or `PRAGMA table_info(events);`."
+      "Use `read_csv_auto('data/output/users.csv')` to load CSV files directly in DuckDB without schema definitions.",
+      "Run `SELECT COUNT(*) FROM read_csv_auto('data/output/users.csv');` to count rows.",
+      "Solution query: `SELECT 'users' as dataset, COUNT(*) as row_count FROM read_csv_auto('data/output/users.csv') UNION ALL SELECT 'events', COUNT(*) FROM read_csv_auto('data/output/events.csv');` (Returns 20,000 users and 34,143 events)."
     ],
-    "ship": "Screenshot of your terminal running a successful SQL count query.",
+    "ship": "Row count verification notes and schema summary.",
     "notebook": null
   },
   {
     "id": 10,
     "module": 2,
-    "title": "Filtering & Basic SELECT Statements",
-    "why": "Raw logs are messy. You need to extract specific user actions (e.g. signups, clicks) using WHERE and LIMIT.",
+    "title": "Filtering Event Logs & Identifying Key Actions",
+    "why": "Raw event streams contain multiple action types. You must isolate specific user actions like signups, key actions, and app opens using WHERE clauses.",
     "learn": {
       "title": "SQL WHERE Clause Tutorial",
       "url": "https://www.sqlitetutorial.net/sqlite-where/",
       "verify": true
     },
     "do": [
-      "Write a query to select all unique event types from the events table.",
-      "Filter events where event_type equals 'purchase' and amount > 500.",
-      "Limit results to 20 rows and inspect the user IDs."
+      "Query `/data/output/events.csv` using DuckDB to list all distinct `event_name` values.",
+      "Filter events to isolate `key_action` records and count how many occurred.",
+      "Group events by `event_name` to compare frequencies across the entire log."
     ],
-    "done": "A SQL query that successfully filters high-value purchases without syntax errors.",
+    "done": "A filtered event query returning exact event type breakdown (20,000 signups, 9,848 key actions, 4,295 app opens).",
     "hints": [
-      "Use `SELECT DISTINCT event_type FROM events;` to see available actions.",
-      "Remember string literals in SQL use single quotes: `WHERE event_type = 'purchase'`.",
-      "Combine conditions using `AND` and `OR`."
+      "Use `SELECT DISTINCT event_name FROM read_csv_auto('data/output/events.csv');` to see action types.",
+      "Filter rows with `WHERE event_name = 'key_action'`.",
+      "Solution query: `SELECT event_name, COUNT(*) as count FROM read_csv_auto('data/output/events.csv') GROUP BY event_name;`"
     ],
-    "ship": "SQL snippet for filtering high-value purchases saved in your notes.",
+    "ship": "Event distribution breakdown SQL snippet and summary notes.",
     "notebook": null
   },
   {
     "id": 11,
     "module": 2,
-    "title": "Daily Active Users (DAU) with GROUP BY",
-    "why": "DAU is the absolute heartbeat metric of any digital product. You must be able to compute it from raw timestamps.",
+    "title": "Daily Active Users (DAU) & Timestamp Date Truncation",
+    "why": "DAU is the heartbeat metric of consumer apps. You must convert raw timestamps into dates and aggregate unique active users.",
     "learn": {
-      "title": "SQL GROUP BY & COUNT",
-      "url": "https://www.sqlitetutorial.net/sqlite-group-by/",
+      "title": "DuckDB Date Functions Guide",
+      "url": "https://duckdb.org/docs/sql/functions/date",
       "verify": true
     },
     "do": [
-      "Extract the date part from event timestamps (YYYY-MM-DD).",
-      "Group events by date and count distinct user IDs.",
-      "Order results chronologically to see DAU trend."
+      "Load `/data/output/events.csv` in DuckDB.",
+      "Extract date from event timestamps using `CAST(timestamp AS DATE)`.",
+      "Group by event date and count distinct `user_id` to compute Daily Active Users (DAU) chronologically."
     ],
-    "done": "A query returning date and DAU columns for the last 30 days.",
+    "done": "A DAU time-series table ordered chronologically from January 1 to March 31, 2026.",
     "hints": [
-      "Use date truncation or string slicing like `SUBSTR(timestamp, 1, 10)` if dates are stored as text.",
-      "Use `COUNT(DISTINCT user_id)` so multiple actions by the same user count as 1 DAU.",
-      "Add `ORDER BY date ASC` to see the timeline correctly."
+      "Cast timestamp to date with `CAST(timestamp AS DATE)`.",
+      "Use `COUNT(DISTINCT user_id)` so multiple actions by the same user on the same day count as 1 DAU.",
+      "Solution query: `SELECT CAST(timestamp AS DATE) as event_date, COUNT(DISTINCT user_id) as dau FROM read_csv_auto('data/output/events.csv') GROUP BY event_date ORDER BY event_date ASC;`"
     ],
-    "ship": "SQL query for DAU calculation + sample output row.",
+    "ship": "DAU calculation SQL query and sample trend output.",
     "notebook": null
   },
   {
     "id": 12,
     "module": 2,
-    "title": "Connecting Tables with JOINs",
-    "why": "Data is normalized across multiple tables. You cannot analyze revenue without joining users, orders, and products.",
+    "title": "Joining User Demographics & Order Logs",
+    "why": "Product growth analysis requires joining user metadata (acquisition channel, platform) with transactional event logs.",
     "learn": {
-      "title": "SQL INNER JOIN vs LEFT JOIN",
+      "title": "SQL INNER JOIN Tutorial",
       "url": "https://www.sqlitetutorial.net/sqlite-inner-join/",
       "verify": true
     },
     "do": [
-      "Inspect the schema of the `users` table and `orders` table.",
-      "Write an INNER JOIN connecting orders to user signup city.",
-      "Calculate total revenue generated per city."
+      "Load `/data/output/users.csv` and `/data/output/sessions.csv` into DuckDB views.",
+      "Join sessions to users on `user_id` using an INNER JOIN.",
+      "Calculate total session volume and total orders generated per `acquisition_channel`."
     ],
-    "done": "A working query joining orders and users to output city-wise revenue.",
+    "done": "A channel-wise performance table showing session volume and orders per acquisition channel.",
     "hints": [
-      "Always alias your tables (e.g., `FROM orders o JOIN users u ON o.user_id = u.id`)",
-      "Use `SUM(o.amount)` with `GROUP BY u.city`.",
-      "If cities show NULL, check if you should use LEFT JOIN instead of INNER JOIN."
+      "Alias tables as `sessions s` and `users u` for clean readability.",
+      "Use `JOIN users u ON s.user_id = u.user_id`.",
+      "Solution query: `SELECT u.acquisition_channel, COUNT(s.session_id) as total_sessions, SUM(s.\"order\") as total_orders FROM read_csv_auto('data/output/sessions.csv') s JOIN read_csv_auto('data/output/users.csv') u ON s.user_id = u.user_id GROUP BY u.acquisition_channel;`"
     ],
-    "ship": "City-wise revenue SQL query and top 3 cities.",
+    "ship": "Acquisition channel performance breakdown notes.",
     "notebook": null
   },
   {
     "id": 13,
     "module": 2,
-    "title": "Date Functions & Time Series Trends",
-    "why": "Growth analysts look at weekly and monthly active users (WAU/MAU) to spot engagement loops and churn.",
+    "title": "Weekly Active Users (WAU) & Week-on-Week Growth",
+    "why": "While DAU shows daily fluctuations, Weekly Active Users (WAU) smooth out noise and reveal engagement loops.",
     "learn": {
-      "title": "SQL Date Functions Guide",
-      "url": "https://duckdb.org/docs/sql/functions/date",
+      "title": "DuckDB Date Truncation & Intervals",
+      "url": "https://duckdb.org/docs/sql/functions/datepart",
       "verify": true
     },
     "do": [
-      "Group active users by calendar week using date formatting.",
-      "Calculate WAU for every week in the dataset.",
-      "Compare week-on-week growth rate."
+      "Load `/data/output/events.csv` in DuckDB.",
+      "Truncate event timestamps to calendar weeks using `DATE_TRUNC('week', CAST(timestamp AS DATE))`.",
+      "Compute WAU for every week in the 90-day dataset and examine week-on-week trends."
     ],
-    "done": "Weekly active user table with week start dates and user counts.",
+    "done": "Weekly active user aggregation table showing stable engagement plateaus around ~2,000 WAU.",
     "hints": [
-      "In DuckDB/SQLite, use `strftime('%Y-%W', timestamp)` or date_trunc equivalents.",
-      "Calculate percentage change using `(current - previous) * 100.0 / previous`.",
-      "Handle divide-by-zero errors gracefully if a week has 0 users."
+      "Use `DATE_TRUNC('week', CAST(timestamp AS DATE))` to group events into weekly buckets.",
+      "Use `COUNT(DISTINCT user_id)` to count unique weekly active users.",
+      "Solution query: `SELECT DATE_TRUNC('week', CAST(timestamp AS DATE)) as week_start, COUNT(DISTINCT user_id) as wau FROM read_csv_auto('data/output/events.csv') GROUP BY week_start ORDER BY week_start ASC;`"
     ],
-    "ship": "WAU query and WAU growth observation note.",
+    "ship": "WAU trend query and engagement observation notes.",
     "notebook": null
   },
   {
     "id": 14,
     "module": 2,
-    "title": "Funnel Analysis Query (Signups → Activation → Purchase)",
-    "why": "Funnels tell you where users drop off. This is the #1 query asked in growth analyst interviews.",
+    "title": "E-commerce Funnel Analysis Query",
+    "why": "Funnel analysis measures conversion drop-offs from product views to cart additions, checkouts, payments, and orders.",
     "learn": {
-      "title": "SQL Funnel Analysis Tutorial",
-      "url": "https://www.dataquest.io/blog/sql-funnel-analysis/",
+      "title": "SQL Funnel Analysis Guide",
+      "url": "https://mode.com/sql-tutorial/sql-funnel-analysis/",
       "verify": true
     },
     "do": [
-      "Define 3 funnel steps: 1) Signup, 2) Add to Cart, 3) Purchase.",
-      "Write a conditional aggregation query using CASE WHEN to count users reaching each step.",
-      "Calculate conversion percentages between step 1 -> 2 and 2 -> 3."
+      "Load `/data/output/sessions.csv` in DuckDB.",
+      "Aggregate step sums across `view`, `add_to_cart`, `checkout`, `payment`, and `order` columns.",
+      "Calculate conversion percentages from views (50k) down to completed orders (10,805)."
     ],
-    "done": "A single SQL query outputting step counts and conversion rates.",
+    "done": "A single SQL query outputting exact step sums and conversion rates across the 5 e-commerce funnel stages.",
     "hints": [
-      "Use `COUNT(DISTINCT CASE WHEN action = 'signup' THEN user_id END) as signups`.",
-      "Ensure you filter users who completed steps in chronological order if required.",
-      "Calculate drop-off rate as `100 - (step2 * 100.0 / step1)`."
+      "Sum each step column: `SUM(view)`, `SUM(add_to_cart)`, `SUM(checkout)`, `SUM(payment)`, `SUM(\"order\")`.",
+      "Remember that `order` is a reserved SQL keyword and must be double-quoted as `\"order\"`.",
+      "Solution query: `SELECT SUM(view) as views, SUM(add_to_cart) as carts, SUM(checkout) as checkouts, SUM(payment) as payments, SUM(\"order\") as orders FROM read_csv_auto('data/output/sessions.csv');`"
     ],
-    "ship": "Complete Funnel SQL query and drop-off percentages.",
+    "ship": "Complete e-commerce funnel stage counts and conversion summary.",
     "notebook": null
   },
   {
     "id": 15,
     "module": 2,
-    "title": "Cohort Retention Analysis in SQL",
-    "why": "Retention is king. If users don't stick around, acquisition spending is wasted money.",
+    "title": "Cohort D7 Retention by Acquisition Channel",
+    "why": "Retention differs dramatically by acquisition channel. Paid ads users often retain worse than organic or referral users.",
     "learn": {
-      "title": "SQL Cohort Retention Guide",
+      "title": "SQL Cohort Analysis Tutorial",
       "url": "https://mode.com/sql-tutorial/sql-cohort-analysis/",
       "verify": true
     },
     "do": [
-      "Find each user's signup month (Cohort Month).",
-      "Join activity logs to find active months for each user.",
-      "Calculate Month 0, Month 1, and Month 2 retention percentages."
+      "Load `/data/output/users.csv` and `/data/output/events.csv` into DuckDB views.",
+      "Calculate D7 retention by identifying users with any event occurring 7 or more days after their signup date.",
+      "Group by `acquisition_channel` to compute exact D7 retention percentages matching the answer key (referral 29.7%, organic 21.5%, paid ads 13.4%)."
     ],
-    "done": "Cohort retention matrix query executed successfully.",
+    "done": "Channel-wise D7 retention query returning referral (29.7%), organic (21.5%), and paid ads (13.4%).",
     "hints": [
-      "Find first activity date per user using `MIN(date) OVER(PARTITION BY user_id)`.",
-      "Calculate month difference between activity month and cohort month.",
-      "Pivot or group by cohort month and month number."
+      "Join users and events where `CAST(e.timestamp AS DATE) >= u.signup_date + INTERVAL 7 DAY`.",
+      "Calculate percentage using `COUNT(DISTINCT retained_user_id) * 100.0 / COUNT(DISTINCT total_signup_id)`.",
+      "Solution query compares D7 retention across referral, organic, and paid acquisition channels."
     ],
-    "ship": "Cohort retention SQL query snippet.",
+    "ship": "Channel retention comparison report and SQL query.",
     "notebook": null
   },
   {
     "id": 16,
     "module": 2,
-    "title": "Window Functions (ROW_NUMBER & LAG)",
-    "why": "Window functions let you analyze user sequences (e.g., time between 1st and 2nd purchase) without complex self-joins.",
+    "title": "Window Functions (`ROW_NUMBER` & `LAG`) for User Sequences",
+    "why": "Window functions allow analysts to order events per user and compute time elapsed between actions without complex self-joins.",
     "learn": {
       "title": "SQL Window Functions Tutorial",
       "url": "https://www.sqlitetutorial.net/sqlite-window-functions/",
       "verify": true
     },
     "do": [
-      "Use `ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY timestamp)` to number user orders.",
-      "Use `LAG` to find the timestamp of the previous order for each user.",
-      "Calculate average days between 1st and 2nd purchase."
+      "Load `/data/output/events.csv` in DuckDB.",
+      "Use `ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY timestamp)` to number user event sequences.",
+      "Use `LAG(timestamp)` to inspect the timestamp of the previous event for each user."
     ],
-    "done": "Query utilizing ROW_NUMBER and LAG successfully.",
+    "done": "A sequenced event log query utilizing ROW_NUMBER and LAG successfully.",
     "hints": [
-      "Remember window functions are computed after WHERE and GROUP BY clauses.",
-      "Wrap your window query in a CTE (Common Table Expression) to calculate averages on top of it.",
-      "Use `julianday()` in SQLite/DuckDB to find day differences between timestamps."
+      "Syntax: `ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY timestamp) as event_seq`.",
+      "Use `LAG(timestamp) OVER (PARTITION BY user_id ORDER BY timestamp) as prev_timestamp`.",
+      "Solution query: `SELECT user_id, timestamp, ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY timestamp) as event_seq, LAG(timestamp) OVER (PARTITION BY user_id ORDER BY timestamp) as prev_ts FROM read_csv_auto('data/output/events.csv') LIMIT 10;`"
     ],
-    "ship": "Window function query for repeat purchase timing.",
+    "ship": "Window function query snippet for event sequencing.",
     "notebook": null
   },
   {
     "id": 17,
     "module": 2,
-    "title": "RFM Segmentation (Recency, Frequency, Monetary)",
-    "why": "E-commerce and SaaS companies segment users by RFM to target high-value VIPs vs churn risks.",
+    "title": "Finding the Android Activation Drop in the App Dataset",
+    "why": "Product investigations require isolating platform-specific regressions. Here you locate the Android activation drop post-Day 50.",
     "learn": {
-      "title": "RFM Segmentation Explained",
-      "url": "https://www.putler.com/rfm-analysis/",
+      "title": "How to Investigate Metric Regressions in Product Analytics",
+      "url": "https://www.tryexponent.com/blog/how-to-answer-metric-drop-interview-questions",
       "verify": true
     },
     "do": [
-      "Calculate Recency (days since last order), Frequency (total orders), and Monetary (total spend) per user.",
-      "Assign score tiers (1 to 5) using NTILE window function.",
-      "Classify users into 'Champions', 'At Risk', and 'Lost'."
+      "Load `/data/output/users.csv` in DuckDB and compute each user's signup day offset from January 1, 2026.",
+      "Filter Android users and split them into Pre-Day 50 (Day < 49) and Post-Day 50 (Day >= 49).",
+      "Calculate activation rates for both periods to verify the planted ~15% drop (52.4% Pre vs 37.8% Post, ~14.7 percentage point drop)."
     ],
-    "done": "SQL query producing RFM scores for all users.",
+    "done": "SQL query isolating the Android activation drop matching ANSWER_KEY.md exactly.",
     "hints": [
-      "Use `NTILE(5) OVER (ORDER BY recency DESC)` for scoring.",
-      "Combine scores into a single string or sum (e.g., R_score + F_score + M_score).",
-      "Create a summary view for marketing team use."
+      "Calculate day offset: `CAST(signup_date AS DATE) - CAST('2026-01-01' AS DATE)`.",
+      "Filter for Android platform with `WHERE platform = 'Android'`.",
+      "Solution query groups Android users by period (Pre-Day 50 vs Post-Day 50) and computes `AVG(activated)`."
     ],
-    "ship": "RFM SQL query and segment distribution breakdown.",
+    "ship": "Android activation drop investigation report and SQL query.",
     "notebook": null
   },
   {
     "id": 18,
     "module": 2,
-    "title": "Sessionization & User Pathing in SQL",
-    "why": "Web and app logs record raw clicks. Grouping clicks into discrete 'sessions' (e.g. 30 minutes of inactivity ends a session) is crucial for product analytics.",
+    "title": "Sessionization & Clickstream Time-Gap Analysis",
+    "why": "Raw clickstream data lacks session boundaries. You must group clicks into discrete sessions using a 30-minute inactivity threshold.",
     "learn": {
       "title": "Sessionization in SQL Guide",
       "url": "https://mode.com/blog/finding-sessions-sql/",
       "verify": true
     },
     "do": [
-      "Use `LAG` to calculate time difference between consecutive events for each user.",
-      "Flag events where time gap exceeds 30 minutes as a new session start.",
-      "Assign a cumulative sum session ID per user."
+      "Load `/data/output/events.csv` in DuckDB.",
+      "Calculate time difference between consecutive events for each user using `LAG`.",
+      "Flag new sessions when the time gap exceeds 1,800 seconds (30 minutes of inactivity)."
     ],
-    "done": "SQL query grouping clickstream events into distinct user sessions.",
+    "done": "Sessionization query flagging discrete user sessions from raw event timestamps.",
     "hints": [
-      "Use `CASE WHEN timestamp - prev_timestamp > 1800 THEN 1 ELSE 0 END` as session starter.",
-      "Use `SUM() OVER(PARTITION BY user_id ORDER BY timestamp)` to generate unique session IDs.",
-      "Verify session counts per user."
+      "Compute epoch seconds difference: `EXTRACT(EPOCH FROM (timestamp - prev_ts))`.",
+      "Flag session starter: `CASE WHEN prev_ts IS NULL OR EXTRACT(EPOCH FROM (timestamp - prev_ts)) > 1800 THEN 1 ELSE 0 END`.",
+      "Solution query uses window functions and conditional summation to generate unique session IDs."
     ],
-    "ship": "Sessionization SQL query snippet.",
+    "ship": "Clickstream sessionization SQL query snippet.",
     "notebook": null
   },
   {
     "id": 19,
     "module": 2,
-    "title": "Advanced SQL Performance & Indexes",
-    "why": "As datasets grow to millions of rows, unindexed queries timeout. Analysts must know how to create and leverage indexes.",
+    "title": "Investigating Mobile Wallet Payment Drop in E-commerce Funnels",
+    "why": "Segmenting funnels by platform and payment method reveals hidden UX drop-offs (e.g. mobile wallet checkout failures).",
     "learn": {
-      "title": "SQL Indexing Best Practices",
-      "url": "https://www.postgresql.org/docs/current/indexes.html",
+      "title": "Funnel Segmentation Best Practices",
+      "url": "https://mixpanel.com/blog/funnel-analysis/",
       "verify": true
     },
     "do": [
-      "Check query execution plan using `EXPLAIN` or `EXPLAIN QUERY PLAN`.",
-      "Create an index on `user_id` and `timestamp` in your events table.",
-      "Re-run your DAU query and observe query speed improvement."
+      "Load `/data/output/sessions.csv` in DuckDB.",
+      "Group sessions by `platform` and `payment_method`.",
+      "Calculate checkout-to-payment conversion rates and pinpoint the mobile wallet bottleneck (35.3% conversion)."
     ],
-    "done": "Indexes created and query performance optimized.",
+    "done": "Segmented funnel query pinpointing the mobile wallet payment drop matching ANSWER_KEY.md.",
     "hints": [
-      "Indexes speed up WHERE clauses and JOIN keys significantly.",
-      "Avoid indexing every single column, as it slows down insert writes.",
-      "Use `EXPLAIN` to verify the database is using your index."
+      "Group by `platform, payment_method`.",
+      "Calculate conversion rate: `SUM(payment) * 100.0 / SUM(checkout)`.",
+      "Solution query identifies that mobile wallet checkout-to-payment conversion drops to 35.3% while other methods remain ~78-82%."
     ],
-    "ship": "Index creation SQL script and performance note.",
+    "ship": "Mobile wallet drop investigation SQL query and findings report.",
     "notebook": null
   },
   {
     "id": 20,
     "module": 2,
-    "title": "Module 2 Milestone: SQL Analytics Showcase",
-    "why": "Consolidating your SQL queries into a clean portfolio script proves you can handle real product data.",
+    "title": "Module 2 Milestone: SQL Product Analytics Portfolio Script",
+    "why": "Packaging your analytical queries into a clean, well-commented SQL script forms a core artifact for your analytics portfolio.",
     "learn": {
-      "title": "Best Practices for SQL Scripts",
+      "title": "SQL Style Guide & Best Practices",
       "url": "https://www.sqlstyle.guide/",
       "verify": true
     },
     "do": [
-      "Review all queries from Module 2 and format them cleanly with comments.",
-      "Create a single file `portfolio_queries.sql` containing your top 3 analytical queries (Funnels, Retention, RFM).",
-      "Test execution from start to finish."
+      "Review all analytical queries developed in Sessions 9 through 19.",
+      "Create a production-ready SQL script file named `portfolio_queries.sql` containing your DAU, Funnel, Retention, and Platform Drop queries.",
+      "Add clear comment headers explaining each business question answered."
     ],
-    "done": "Clean, commented `portfolio_queries.sql` file ready for your GitHub repository.",
+    "done": "A completed, tested `portfolio_queries.sql` file in your workspace ready for GitHub inclusion.",
     "hints": [
-      "Use uppercase for SQL keywords (`SELECT`, `FROM`, `WHERE`, `GROUP BY`) for readability.",
-      "Add 2-line comment headers explaining what each query business question answers.",
-      "Commit or save your SQL file securely."
+      "Use uppercase for SQL keywords (`SELECT`, `FROM`, `WHERE`, `GROUP BY`) for clean readability.",
+      "Add comment blocks describing the business context and actionable insight for each query.",
+      "Verify all queries execute successfully against `/data/output/*.csv`."
     ],
-    "ship": "Completed `portfolio_queries.sql` script saved to your workspace.",
+    "ship": "Completed `portfolio_queries.sql` analytics script.",
     "notebook": null
   },
   {
@@ -570,7 +570,7 @@
     "done": "Successfully merged user profile data with order history.",
     "hints": [
       "Use `pd.merge(orders, users, on='user_id', how='left')`.",
-      "Check row count before merge and after merge—if row count jumps unexpectedly, check for duplicate keys in users table.",
+      "Check row count before merge and after merge\u2014if row count jumps unexpectedly, check for duplicate keys in users table.",
       "Inspect merged head."
     ],
     "ship": "Merge code snippet and validation check note.",
@@ -932,8 +932,8 @@
     "done": "5-slide outline structured in markdown or presentation notes.",
     "hints": [
       "Lead with the conclusion on every slide, not background context.",
-      "Use bold metrics in bullet points (e.g., **₹12L monthly revenue lost** at payment screen).",
-      "Keep text minimal—charts do the heavy lifting."
+      "Use bold metrics in bullet points (e.g., **\u20b912L monthly revenue lost** at payment screen).",
+      "Keep text minimal\u2014charts do the heavy lifting."
     ],
     "ship": "Slide-by-slide outline for Portfolio Piece 2.",
     "notebook": null
@@ -1003,7 +1003,7 @@
     ],
     "done": "Master portfolio hub published on GitHub and fully tested.",
     "hints": [
-      "Recruiters spend 10 seconds per profile—make sure your projects are visible immediately.",
+      "Recruiters spend 10 seconds per profile\u2014make sure your projects are visible immediately.",
       "Include your email and LinkedIn link.",
       "Verify every link works without 404 errors."
     ],
@@ -1406,7 +1406,7 @@
   {
     "id": 60,
     "module": 6,
-    "title": "Launch Day: Complete 60 Sessions & Send First 10 Outreach Messages 🎉",
+    "title": "Launch Day: Complete 60 Sessions & Send First 10 Outreach Messages \ud83c\udf89",
     "why": "You did it. 60 hours of relentless building, SQL querying, Python EDA, A/B testing, and portfolio creation. You are ready.",
     "learn": {
       "title": "The Journey of a Growth Analyst",
@@ -1423,7 +1423,7 @@
       "Take a moment to look back at Session 1.",
       "Keep building, keep querying, and keep showing up every single day."
     ],
-    "ship": "Show Up Product Completion Certificate & Celebration Badge 🚀",
+    "ship": "Show Up Product Completion Certificate & Celebration Badge \ud83d\ude80",
     "notebook": null
   }
 ]
