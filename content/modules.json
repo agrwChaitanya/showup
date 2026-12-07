@@ -1,38 +1,32 @@
 [
   {
     "id": 1,
-    "title": "SQL Funnels & Core Metrics",
-    "subtitle": "Master PostgreSQL/DuckDB, aggregations, joins, funnels, and cohort retention.",
-    "sessionsCount": 10
+    "title": "Foundations",
+    "subtitle": "Metrics, funnels, AARRR, North Star, retention, diagnosing a metric drop, experiment basics, target roles."
   },
   {
     "id": 2,
-    "title": "Python EDA & Growth Metrics",
-    "subtitle": "Pandas, data cleaning, cohort calculations, and visual growth curves.",
-    "sessionsCount": 10
+    "title": "SQL for product data",
+    "subtitle": "Event tables, funnels, DAU/WAU/MAU, cohort retention, window functions, sessionization."
   },
   {
     "id": 3,
-    "title": "A/B Testing & Experimentation",
-    "subtitle": "Hypothesis testing, sample size, p-values, and statistical significance.",
-    "sessionsCount": 10
+    "title": "Python and experimentation",
+    "subtitle": "Pandas, segmentation, A/B tests, significance, sample size."
   },
   {
     "id": 4,
-    "title": "Portfolio Piece 1: SaaS Dashboard",
-    "subtitle": "Build a SaaS metrics SQL database, queries, and visual dashboard.",
-    "sessionsCount": 10
+    "title": "Flagship projects",
+    "subtitle": "\"Why did activation drop?\" investigation and an A/B test readout (portfolio pieces 1 and 2)."
   },
   {
     "id": 5,
-    "title": "Portfolio Pieces 2 & 3 + Resume",
-    "subtitle": "Funnel audit deck, A/B test report, and impact-driven analytics resume.",
-    "sessionsCount": 10
+    "title": "Product sense and teardowns",
+    "subtitle": "Full teardown (piece 3), mini teardowns, growth loop, experiment design, case drills."
   },
   {
     "id": 6,
-    "title": "Outreach & Interview Engine",
-    "subtitle": "Targeting startups, cold emails, LinkedIn outreach, and SQL/metrics interviews.",
-    "sessionsCount": 10
+    "title": "Packaging and hunting",
+    "subtitle": "Portfolio site, resume bullets, LinkedIn, outreach scripts, mock interview, weekly apply routine."
   }
 ]

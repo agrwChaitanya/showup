@@ -1,8 +1,200 @@
 [
   {
-    "id": "s01",
+    "id": 1,
     "module": 1,
-    "sessionNumber": 1,
+    "title": "Introduction to Product Metrics & AARRR Pirate Funnel",
+    "why": "Product analysts measure user growth through the AARRR framework. Understanding Acquisition, Activation, Retention, Referral, and Revenue is your foundation.",
+    "learn": {
+      "title": "Dave McClure AARRR Pirate Metrics Framework",
+      "url": "https://500.co/startup-metrics-pirate-metrics-101",
+      "verify": true
+    },
+    "do": [
+      "Choose a consumer app you use weekly (e.g., Zepto, Zomato, or Blinkit).",
+      "Define specific user actions for all 5 AARRR stages (Acquisition, Activation, Retention, Referral, Revenue).",
+      "Write a 1-page structured breakdown in your learning notes specifying 1 core metric for each stage."
+    ],
+    "done": "A completed 1-page Markdown file in your notes containing concrete user actions and metrics for all 5 AARRR stages of your chosen app.",
+    "hints": [
+      "For Acquisition, consider organic search, performance ads, or referral invites.",
+      "For Activation, define the 'aha moment' (e.g., placing the first grocery order within 10 minutes of install).",
+      "For Referral and Revenue, think about user-get-user discount codes and average order value (AOV)."
+    ],
+    "ship": "AARRR funnel mapping document for a consumer startup.",
+    "notebook": null
+  },
+  {
+    "id": 2,
+    "module": 1,
+    "title": "North Star Metric & Input Metrics",
+    "why": "Every great product has a single North Star metric that captures core value delivered to customers. Input metrics drive the North Star.",
+    "learn": {
+      "title": "Amplitude North Star Metric Playbook",
+      "url": "https://amplitude.com/north-star-metric",
+      "verify": true
+    },
+    "do": [
+      "Select Spotify, Airbnb, and WhatsApp. For each, write down their core value delivery mechanism.",
+      "Define their exact North Star metric (e.g., 'monthly active nights booked' for Airbnb).",
+      "List 3 specific input metrics for Spotify and explain in 2 sentences why total registered users is a vanity metric."
+    ],
+    "done": "A written document containing the exact North Star metric for Spotify, Airbnb, and WhatsApp, plus 3 driving input metrics and a vanity metric critique.",
+    "hints": [
+      "For Airbnb, focus on nights booked rather than site visits, because bookings equal economic value.",
+      "Spotify input metrics should reflect user engagement depth (e.g., playlist saves, daily listening time per user).",
+      "Vanity metrics look impressive in press releases but do not correlate with business revenue or retention."
+    ],
+    "ship": "North Star metric breakdown notes.",
+    "notebook": null
+  },
+  {
+    "id": 3,
+    "module": 1,
+    "title": "Retention Curves & Retention Definitions",
+    "why": "Growth is impossible without retention. You must understand Day 1, Day 7, and Day 30 retention curves and flattening plateaus.",
+    "learn": {
+      "title": "Reforge Retention Series Overview",
+      "url": "https://www.reforge.com/blog/retention-series-overview",
+      "verify": true
+    },
+    "do": [
+      "Draw or digitally sketch two retention curves: one that plateaus at 20% (healthy) and one that drops to 0% (unhealthy).",
+      "Calculate exact retention percentages for Day 1, Day 7, and Day 30 given a cohort of 2,000 signups with 800 (D1), 300 (D7), and 150 (D30) active users.",
+      "Write a 3-sentence explanation of what the plateau threshold indicates about product-market fit."
+    ],
+    "done": "A sketched comparison of healthy vs unhealthy curves, exact cohort retention calculations, and a written explanation of the plateau threshold.",
+    "hints": [
+      "Day 1 = (800 / 2000)*100 = 40%; Day 7 = (300 / 2000)*100 = 15%; Day 30 = (150 / 2000)*100 = 7.5%.",
+      "A flattening curve means a core group of habitual users has formed.",
+      "If the curve drops continuously, users try the product once and never find ongoing value."
+    ],
+    "ship": "Retention curve notes and calculation exercise.",
+    "notebook": null
+  },
+  {
+    "id": 4,
+    "module": 1,
+    "title": "Diagnosing a Metric Drop Framework",
+    "why": "'DAU dropped 10% yesterday' is the #1 interview question. You need a bulletproof framework to isolate internal vs external causes.",
+    "learn": {
+      "title": "How to Investigate Metric Drops in Product Analytics",
+      "url": "https://www.tryexponent.com/blog/how-to-answer-metric-drop-interview-questions",
+      "verify": true
+    },
+    "do": [
+      "Write out a 4-step framework template in your notes: 1. Clarify metric definitions, 2. Check external factors (holidays/seasonality), 3. Check internal factors (bugs/tracking), 4. Segment data.",
+      "Apply this framework step-by-step to the scenario: 'B2B SaaS signups dropped 20% yesterday'.",
+      "List 3 specific internal culprits and 2 external factors for the SaaS scenario."
+    ],
+    "done": "A complete 4-step metric drop investigation template filled out with a realistic B2B SaaS signup drop scenario.",
+    "hints": [
+      "Clarify whether 'signups' means form submissions, email confirmations, or successful logins.",
+      "For internal factors, check if Google OAuth login broke or if an ad campaign budget ran out.",
+      "Segment by traffic channel (organic vs paid search vs direct)."
+    ],
+    "ship": "Metric drop troubleshooting framework document.",
+    "notebook": null
+  },
+  {
+    "id": 5,
+    "module": 1,
+    "title": "Experimentation Basics: Control vs Treatment",
+    "why": "Correlation is not causation. To prove a product change caused a metric lift, you must run controlled A/B experiments.",
+    "learn": {
+      "title": "Optimizely A/B Testing Introduction",
+      "url": "https://www.optimizely.com/optimization-glossary/ab-testing/",
+      "verify": true
+    },
+    "do": [
+      "Choose a product change (e.g., adding a guest checkout option).",
+      "Define the Control experience and Treatment experience explicitly.",
+      "Define 1 primary metric (e.g., conversion rate) and 2 guardrail metrics (e.g., average order value and customer support ticket rate).",
+      "Formulate the Null (H0) and Alternative (H1) hypotheses."
+    ],
+    "done": "A structured experiment design document detailing Control/Treatment variants, primary metric, guardrail metrics, and explicit H0/H1 hypotheses.",
+    "hints": [
+      "Alternative Hypothesis (H1): Introducing guest checkout increases overall checkout conversion rate by at least 2%.",
+      "Guardrail metrics ensure you don't boost short-term conversion at the cost of collecting invalid customer emails.",
+      "Define your target user segment (e.g., new web visitors)."
+    ],
+    "ship": "Experiment design baseline document.",
+    "notebook": null
+  },
+  {
+    "id": 6,
+    "module": 1,
+    "title": "Product Analyst Roles & Expectations in Indian Tech",
+    "why": "Knowing what startup founders and analytics leads look for helps you position your skills effectively.",
+    "learn": {
+      "title": "The Modern Product Analyst Role Explained",
+      "url": "https://www.lennysnewsletter.com/p/what-does-a-product-analyst-do",
+      "verify": true
+    },
+    "do": [
+      "Look up recent Product Analyst or Growth Analyst job postings for 3 Indian startups (e.g., Razorpay, Swiggy, Groww).",
+      "Extract the required technical tools (SQL, Python, Mixpanel, Tableau) and soft skills (stakeholder communication, business framing).",
+      "Write a 200-word skill gap assessment comparing your current SQL/Python knowledge against job expectations."
+    ],
+    "done": "A written document containing job requirement notes from 3 Indian tech startups and a personal skill gap analysis.",
+    "hints": [
+      "Search LinkedIn jobs or Cutshort.io with keywords 'Product Analyst India'.",
+      "Note how frequently Python and SQL appear compared to specific BI tools.",
+      "Identify one specific skill to prioritize during this learning path."
+    ],
+    "ship": "Role requirement breakdown and skill readiness notes.",
+    "notebook": null
+  },
+  {
+    "id": 7,
+    "module": 1,
+    "title": "Translating Business Questions into Analytical Tasks",
+    "why": "Stakeholders ask vague questions like 'Why are users churning?' An analyst translates vagueness into precise SQL/Python questions.",
+    "learn": {
+      "title": "Structuring Business Problems for Data Analysis",
+      "url": "https://hbr.org/2012/11/the-to-do-list-for-data-analysts",
+      "verify": true
+    },
+    "do": [
+      "Take the stakeholder request: 'Our e-commerce revenue dropped 10% this month'.",
+      "Deconstruct revenue using the driver tree: Revenue = Active Users * Conversion Rate * AOV.",
+      "Formulate 3 distinct analytical hypotheses and write down the exact SQL/Python data check required for each."
+    ],
+    "done": "A completed problem decomposition template breaking down revenue decline into driver trees, hypotheses, and required data queries.",
+    "hints": [
+      "Hypothesis 1: Traffic (active users) dropped due to marketing spend cuts.",
+      "Hypothesis 2: Conversion rate dropped due to a checkout bug.",
+      "Hypothesis 3: AOV dropped due to a discount code promotion."
+    ],
+    "ship": "Business problem translation framework notes.",
+    "notebook": null
+  },
+  {
+    "id": 8,
+    "module": 1,
+    "title": "Module 1 Milestone: Foundations & Metrics Check",
+    "why": "Consolidating your foundation in metrics, funnels, and experimentation sets the stage for hands-on SQL mastery in Module 2.",
+    "learn": {
+      "title": "Product Metrics Best Practices Summary",
+      "url": "https://mixpanel.com/blog/product-metrics/",
+      "verify": true
+    },
+    "do": [
+      "Review your notes and artifacts from Sessions 1 through 7.",
+      "Draft a comprehensive 1-page cheat sheet containing exact formulas and business definitions for DAU, WAU, Retention, Funnel Conversion, ARPU, and LTV:CAC.",
+      "Save and organize the cheat sheet in your learning folder."
+    ],
+    "done": "A finalized, structured 1-page Markdown cheat sheet containing core metric formulas and definitions saved in your study folder.",
+    "hints": [
+      "Include numerator and denominator definitions for every retention and conversion formula.",
+      "Write a 1-sentence plain-English explanation for each metric.",
+      "Ensure you are ready to transition to SQLite/DuckDB in Module 2."
+    ],
+    "ship": "Module 1 Foundations cheat sheet markdown file.",
+    "notebook": null
+  },
+  {
+    "id": 9,
+    "module": 2,
     "title": "Setting Up SQL Environment & Local DuckDB",
     "why": "Product analysts query databases directly. Setting up DuckDB or SQLite gives you an instant offline playground without complex cloud servers.",
     "learn": {
@@ -21,12 +213,12 @@
       "Ensure your CSV file path has no spaces or special characters.",
       "Check column headers with `.headers on` or `PRAGMA table_info(events);`."
     ],
-    "ship": "Screenshot of your terminal running a successful SQL count query."
+    "ship": "Screenshot of your terminal running a successful SQL count query.",
+    "notebook": null
   },
   {
-    "id": "s02",
-    "module": 1,
-    "sessionNumber": 2,
+    "id": 10,
+    "module": 2,
     "title": "Filtering & Basic SELECT Statements",
     "why": "Raw logs are messy. You need to extract specific user actions (e.g. signups, clicks) using WHERE and LIMIT.",
     "learn": {
@@ -45,12 +237,12 @@
       "Remember string literals in SQL use single quotes: `WHERE event_type = 'purchase'`.",
       "Combine conditions using `AND` and `OR`."
     ],
-    "ship": "SQL snippet for filtering high-value purchases saved in your notes."
+    "ship": "SQL snippet for filtering high-value purchases saved in your notes.",
+    "notebook": null
   },
   {
-    "id": "s03",
-    "module": 1,
-    "sessionNumber": 3,
+    "id": 11,
+    "module": 2,
     "title": "Daily Active Users (DAU) with GROUP BY",
     "why": "DAU is the absolute heartbeat metric of any digital product. You must be able to compute it from raw timestamps.",
     "learn": {
@@ -69,12 +261,12 @@
       "Use `COUNT(DISTINCT user_id)` so multiple actions by the same user count as 1 DAU.",
       "Add `ORDER BY date ASC` to see the timeline correctly."
     ],
-    "ship": "SQL query for DAU calculation + sample output row."
+    "ship": "SQL query for DAU calculation + sample output row.",
+    "notebook": null
   },
   {
-    "id": "s04",
-    "module": 1,
-    "sessionNumber": 4,
+    "id": 12,
+    "module": 2,
     "title": "Connecting Tables with JOINs",
     "why": "Data is normalized across multiple tables. You cannot analyze revenue without joining users, orders, and products.",
     "learn": {
@@ -93,12 +285,12 @@
       "Use `SUM(o.amount)` with `GROUP BY u.city`.",
       "If cities show NULL, check if you should use LEFT JOIN instead of INNER JOIN."
     ],
-    "ship": "City-wise revenue SQL query and top 3 cities."
+    "ship": "City-wise revenue SQL query and top 3 cities.",
+    "notebook": null
   },
   {
-    "id": "s05",
-    "module": 1,
-    "sessionNumber": 5,
+    "id": 13,
+    "module": 2,
     "title": "Date Functions & Time Series Trends",
     "why": "Growth analysts look at weekly and monthly active users (WAU/MAU) to spot engagement loops and churn.",
     "learn": {
@@ -117,12 +309,12 @@
       "Calculate percentage change using `(current - previous) * 100.0 / previous`.",
       "Handle divide-by-zero errors gracefully if a week has 0 users."
     ],
-    "ship": "WAU query and WAU growth observation note."
+    "ship": "WAU query and WAU growth observation note.",
+    "notebook": null
   },
   {
-    "id": "s06",
-    "module": 1,
-    "sessionNumber": 6,
+    "id": 14,
+    "module": 2,
     "title": "Funnel Analysis Query (Signups → Activation → Purchase)",
     "why": "Funnels tell you where users drop off. This is the #1 query asked in growth analyst interviews.",
     "learn": {
@@ -141,12 +333,12 @@
       "Ensure you filter users who completed steps in chronological order if required.",
       "Calculate drop-off rate as `100 - (step2 * 100.0 / step1)`."
     ],
-    "ship": "Complete Funnel SQL query and drop-off percentages."
+    "ship": "Complete Funnel SQL query and drop-off percentages.",
+    "notebook": null
   },
   {
-    "id": "s07",
-    "module": 1,
-    "sessionNumber": 7,
+    "id": 15,
+    "module": 2,
     "title": "Cohort Retention Analysis in SQL",
     "why": "Retention is king. If users don't stick around, acquisition spending is wasted money.",
     "learn": {
@@ -165,12 +357,12 @@
       "Calculate month difference between activity month and cohort month.",
       "Pivot or group by cohort month and month number."
     ],
-    "ship": "Cohort retention SQL query snippet."
+    "ship": "Cohort retention SQL query snippet.",
+    "notebook": null
   },
   {
-    "id": "s08",
-    "module": 1,
-    "sessionNumber": 8,
+    "id": 16,
+    "module": 2,
     "title": "Window Functions (ROW_NUMBER & LAG)",
     "why": "Window functions let you analyze user sequences (e.g., time between 1st and 2nd purchase) without complex self-joins.",
     "learn": {
@@ -189,12 +381,12 @@
       "Wrap your window query in a CTE (Common Table Expression) to calculate averages on top of it.",
       "Use `julianday()` in SQLite/DuckDB to find day differences between timestamps."
     ],
-    "ship": "Window function query for repeat purchase timing."
+    "ship": "Window function query for repeat purchase timing.",
+    "notebook": null
   },
   {
-    "id": "s09",
-    "module": 1,
-    "sessionNumber": 9,
+    "id": 17,
+    "module": 2,
     "title": "RFM Segmentation (Recency, Frequency, Monetary)",
     "why": "E-commerce and SaaS companies segment users by RFM to target high-value VIPs vs churn risks.",
     "learn": {
@@ -213,13 +405,61 @@
       "Combine scores into a single string or sum (e.g., R_score + F_score + M_score).",
       "Create a summary view for marketing team use."
     ],
-    "ship": "RFM SQL query and segment distribution breakdown."
+    "ship": "RFM SQL query and segment distribution breakdown.",
+    "notebook": null
   },
   {
-    "id": "s10",
-    "module": 1,
-    "sessionNumber": 10,
-    "title": "Module 1 Milestone: SQL Analytics Showcase",
+    "id": 18,
+    "module": 2,
+    "title": "Sessionization & User Pathing in SQL",
+    "why": "Web and app logs record raw clicks. Grouping clicks into discrete 'sessions' (e.g. 30 minutes of inactivity ends a session) is crucial for product analytics.",
+    "learn": {
+      "title": "Sessionization in SQL Guide",
+      "url": "https://mode.com/blog/finding-sessions-sql/",
+      "verify": true
+    },
+    "do": [
+      "Use `LAG` to calculate time difference between consecutive events for each user.",
+      "Flag events where time gap exceeds 30 minutes as a new session start.",
+      "Assign a cumulative sum session ID per user."
+    ],
+    "done": "SQL query grouping clickstream events into distinct user sessions.",
+    "hints": [
+      "Use `CASE WHEN timestamp - prev_timestamp > 1800 THEN 1 ELSE 0 END` as session starter.",
+      "Use `SUM() OVER(PARTITION BY user_id ORDER BY timestamp)` to generate unique session IDs.",
+      "Verify session counts per user."
+    ],
+    "ship": "Sessionization SQL query snippet.",
+    "notebook": null
+  },
+  {
+    "id": 19,
+    "module": 2,
+    "title": "Advanced SQL Performance & Indexes",
+    "why": "As datasets grow to millions of rows, unindexed queries timeout. Analysts must know how to create and leverage indexes.",
+    "learn": {
+      "title": "SQL Indexing Best Practices",
+      "url": "https://www.postgresql.org/docs/current/indexes.html",
+      "verify": true
+    },
+    "do": [
+      "Check query execution plan using `EXPLAIN` or `EXPLAIN QUERY PLAN`.",
+      "Create an index on `user_id` and `timestamp` in your events table.",
+      "Re-run your DAU query and observe query speed improvement."
+    ],
+    "done": "Indexes created and query performance optimized.",
+    "hints": [
+      "Indexes speed up WHERE clauses and JOIN keys significantly.",
+      "Avoid indexing every single column, as it slows down insert writes.",
+      "Use `EXPLAIN` to verify the database is using your index."
+    ],
+    "ship": "Index creation SQL script and performance note.",
+    "notebook": null
+  },
+  {
+    "id": 20,
+    "module": 2,
+    "title": "Module 2 Milestone: SQL Analytics Showcase",
     "why": "Consolidating your SQL queries into a clean portfolio script proves you can handle real product data.",
     "learn": {
       "title": "Best Practices for SQL Scripts",
@@ -227,7 +467,7 @@
       "verify": true
     },
     "do": [
-      "Review all queries from sessions 1-9 and format them cleanly with comments.",
+      "Review all queries from Module 2 and format them cleanly with comments.",
       "Create a single file `portfolio_queries.sql` containing your top 3 analytical queries (Funnels, Retention, RFM).",
       "Test execution from start to finish."
     ],
@@ -237,12 +477,12 @@
       "Add 2-line comment headers explaining what each query business question answers.",
       "Commit or save your SQL file securely."
     ],
-    "ship": "Completed `portfolio_queries.sql` script saved to your workspace."
+    "ship": "Completed `portfolio_queries.sql` script saved to your workspace.",
+    "notebook": null
   },
   {
-    "id": "s11",
-    "module": 2,
-    "sessionNumber": 1,
+    "id": 21,
+    "module": 3,
     "title": "Python & Pandas Environment Setup for Analytics",
     "why": "While SQL handles database querying, Python/Pandas handles deep exploratory data analysis, modeling, and visualization.",
     "learn": {
@@ -261,12 +501,12 @@
       "Use `df.shape` and `df.dtypes` to inspect data structure immediately.",
       "Keep your code modular in cells."
     ],
-    "ship": "Colab notebook link or screenshot of successful data load."
+    "ship": "Colab notebook link or screenshot of successful data load.",
+    "notebook": "https://colab.research.google.com"
   },
   {
-    "id": "s12",
-    "module": 2,
-    "sessionNumber": 2,
+    "id": 22,
+    "module": 3,
     "title": "Data Cleaning & Handling Missing Values",
     "why": "Real-world data is dirty. Missing dates, null user IDs, and wrong data types will break your analysis if not cleaned.",
     "learn": {
@@ -285,12 +525,12 @@
       "Use `df.dropna(subset=['user_id'])` to remove rows missing key IDs.",
       "Fill missing numerical amounts with 0 using `df['amount'].fillna(0, inplace=True)`."
     ],
-    "ship": "Data cleaning script snippet in Python."
+    "ship": "Data cleaning script snippet in Python.",
+    "notebook": "https://colab.research.google.com"
   },
   {
-    "id": "s13",
-    "module": 2,
-    "sessionNumber": 3,
+    "id": 23,
+    "module": 3,
     "title": "Aggregating Revenue & Metrics with Pandas Groupby",
     "why": "Groupby is the Pandas equivalent of SQL GROUP BY. You need it to slice revenue by category, device, or country.",
     "learn": {
@@ -309,12 +549,12 @@
       "Rename columns clearly using `.rename(columns={'sum': 'total_revenue'})`.",
       "Check that total sum matches raw data total."
     ],
-    "ship": "Pandas aggregation code and category summary table."
+    "ship": "Pandas aggregation code and category summary table.",
+    "notebook": "https://colab.research.google.com"
   },
   {
-    "id": "s14",
-    "module": 2,
-    "sessionNumber": 4,
+    "id": 24,
+    "module": 3,
     "title": "Merging Datasets & Handling Joins in Pandas",
     "why": "Product growth analysis requires combining user demographic data with transactional event logs.",
     "learn": {
@@ -333,12 +573,12 @@
       "Check row count before merge and after merge—if row count jumps unexpectedly, check for duplicate keys in users table.",
       "Inspect merged head."
     ],
-    "ship": "Merge code snippet and validation check note."
+    "ship": "Merge code snippet and validation check note.",
+    "notebook": "https://colab.research.google.com"
   },
   {
-    "id": "s15",
-    "module": 2,
-    "sessionNumber": 5,
+    "id": 25,
+    "module": 3,
     "title": "Calculating CAC, LTV & Payback Period",
     "why": "Unit economics dictate whether a startup survives. Growth analysts must calculate Customer Acquisition Cost (CAC) and Lifetime Value (LTV).",
     "learn": {
@@ -357,12 +597,12 @@
       "Ensure all monetary inputs are in the same currency unit (e.g., INR or USD).",
       "Document assumptions clearly."
     ],
-    "ship": "Unit economics calculation script and LTV:CAC ratio result."
+    "ship": "Unit economics calculation script and LTV:CAC ratio result.",
+    "notebook": "https://colab.research.google.com"
   },
   {
-    "id": "s16",
-    "module": 2,
-    "sessionNumber": 6,
+    "id": 26,
+    "module": 3,
     "title": "Visualizing Growth Curves with Matplotlib & Seaborn",
     "why": "Stakeholders don't read raw numbers; they read charts. Clean visualizations communicate insights instantly.",
     "learn": {
@@ -381,108 +621,12 @@
       "Rotate date labels using `plt.xticks(rotation=45)` if dates overlap.",
       "Always include clear title and axis labels."
     ],
-    "ship": "PNG image of your DAU growth trend chart."
+    "ship": "PNG image of your DAU growth trend chart.",
+    "notebook": "https://colab.research.google.com"
   },
   {
-    "id": "s17",
-    "module": 2,
-    "sessionNumber": 7,
-    "title": "Identifying Power Users (Pareto 80/20 Rule)",
-    "why": "In most apps, 20% of users drive 80% of value. Identifying who they are helps product teams build features for retention.",
-    "learn": {
-      "title": "Pandas Quantile & Cumulative Sum",
-      "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.cumsum.html",
-      "verify": true
-    },
-    "do": [
-      "Calculate total spend per user and sort in descending order.",
-      "Calculate cumulative sum of revenue and percentage of total revenue.",
-      "Find what percentage of users account for 80% of total revenue."
-    ],
-    "done": "Pareto analysis output confirming power user concentration.",
-    "hints": [
-      "Use `df['revenue'].cumsum() / df['revenue'].sum()` to get cumulative percentage.",
-      "Filter users where cumulative percentage <= 0.80 and count them.",
-      "Compare user count percentage against 20%."
-    ],
-    "ship": "Pareto analysis Python script and power user stats."
-  },
-  {
-    "id": "s18",
-    "module": 2,
-    "sessionNumber": 8,
-    "title": "Customer Segmentation using Pandas Quantiles",
-    "why": "Segmenting users into Low, Medium, and High value tiers allows targeted marketing and product personalization.",
-    "learn": {
-      "title": "Pandas qcut Tutorial",
-      "url": "https://pandas.pydata.org/docs/reference/api/pandas.qcut.html",
-      "verify": true
-    },
-    "do": [
-      "Use `pd.qcut()` to split user lifetime spend into 3 quantile buckets (Low, Mid, High).",
-      "Count user distribution across each tier.",
-      "Analyze average engagement (session count) per tier."
-    ],
-    "done": "DataFrame showing engagement metrics across user value tiers.",
-    "hints": [
-      "Syntax: `pd.qcut(df['total_spend'], q=3, labels=['Low', 'Medium', 'High'])`.",
-      "Handle duplicate edges in qcut by adding `duplicates='drop'` if needed.",
-      "Group by the tier column to compare engagement."
-    ],
-    "ship": "Segmentation summary table saved in workspace."
-  },
-  {
-    "id": "s19",
-    "module": 2,
-    "sessionNumber": 9,
-    "title": "Exporting Cleaned Insights & Summary Reports",
-    "why": "Analysts must export processed tables and summary metrics to CSV or Excel for business stakeholders.",
-    "learn": {
-      "title": "Pandas to_csv Reference",
-      "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_csv.html",
-      "verify": true
-    },
-    "do": [
-      "Export your cleaned metrics DataFrame to `summary_metrics.csv` without index numbers.",
-      "Export cohort retention table to `cohort_output.csv`.",
-      "Verify exported files open cleanly in Excel or text editor."
-    ],
-    "done": "CSV reports successfully generated and verified in your project folder.",
-    "hints": [
-      "Use `df.to_csv('filename.csv', index=False)` to avoid stray index columns.",
-      "Check file existence using Python `os.path.exists()`.",
-      "Keep filenames lowercase and descriptive."
-    ],
-    "ship": "List of exported CSV report files."
-  },
-  {
-    "id": "s20",
-    "module": 2,
-    "sessionNumber": 10,
-    "title": "Module 2 Milestone: Python Growth EDA Notebook",
-    "why": "Packaging your Python data cleaning, unit economics, and visualization into a clean Jupyter notebook creates a stellar portfolio item.",
-    "learn": {
-      "title": "Jupyter Notebook Best Practices",
-      "url": "https://www.dataquest.io/blog/jupyter-notebook-tips-tricks/",
-      "verify": true
-    },
-    "do": [
-      "Organize your Colab notebook with clear Markdown headers (Introduction, Cleaning, Analysis, Visualizations).",
-      "Add explanatory text above code cells explaining the 'So what?' of each chart.",
-      "Ensure all cells run successfully from top to bottom without errors."
-    ],
-    "done": "Clean, well-documented Jupyter notebook ready for GitHub export.",
-    "hints": [
-      "Use `Kernel -> Restart & Run All` to verify zero notebook errors.",
-      "Write concise bullet points under charts explaining key business takeaways.",
-      "Download .ipynb file for local safekeeping."
-    ],
-    "ship": "Completed Python EDA Jupyter notebook file / link."
-  },
-  {
-    "id": "s21",
+    "id": 27,
     "module": 3,
-    "sessionNumber": 1,
     "title": "Foundations of Product Experimentation & A/B Testing",
     "why": "Growth is driven by systematic experimentation. You cannot optimize conversion rates without rigorous A/B testing.",
     "learn": {
@@ -501,12 +645,12 @@
       "Guardrail metrics protect against improving conversion at the cost of customer satisfaction or safety.",
       "Keep experiment scope to a single primary metric."
     ],
-    "ship": "Experiment design hypothesis & metric outline."
+    "ship": "Experiment design hypothesis & metric outline.",
+    "notebook": null
   },
   {
-    "id": "s22",
+    "id": 28,
     "module": 3,
-    "sessionNumber": 2,
     "title": "Sample Size Calculation & Minimum Detectable Effect (MDE)",
     "why": "Stopping an A/B test too early leads to false positives. Calculating required sample size prevents false conclusions.",
     "learn": {
@@ -525,36 +669,12 @@
       "Standard statistical power is set at 80% with significance level (alpha) at 5%.",
       "Account for daily traffic to estimate how many days the test must run."
     ],
-    "ship": "Sample size calculation record."
+    "ship": "Sample size calculation record.",
+    "notebook": null
   },
   {
-    "id": "s23",
+    "id": 29,
     "module": 3,
-    "sessionNumber": 3,
-    "title": "Event Taxonomies & Tracking Implementation",
-    "why": "Garbage tracking data leads to garbage experiment results. You must design clean tracking event schemas.",
-    "learn": {
-      "title": "Segment Analytics Event Taxonomy Guide",
-      "url": "https://segment.com/academy/collecting-data/naming-convention-data-taxonomy/",
-      "verify": true
-    },
-    "do": [
-      "Design object-action event naming convention (e.g., `Checkout Clicked`, `Payment Completed`).",
-      "Define standard properties to attach to events (user_id, timestamp, currency, amount).",
-      "Draft a tracking plan table in your notes."
-    ],
-    "done": "Event tracking plan document for checkout flow experiment.",
-    "hints": [
-      "Use `Noun_Verb` or `object_action` format consistently (e.g., `cart_viewed`, `button_clicked`).",
-      "Always include user identifier and session ID in properties.",
-      "Keep property names lowercase with underscores."
-    ],
-    "ship": "Checkout experiment event tracking plan table."
-  },
-  {
-    "id": "s24",
-    "module": 3,
-    "sessionNumber": 4,
     "title": "Analyzing A/B Test Results in Python (Z-Test / Chi-Square)",
     "why": "Once an experiment finishes, you must test whether conversion rate differences are statistically significant or just random noise.",
     "learn": {
@@ -573,12 +693,12 @@
       "Ensure sample sizes match your pre-test calculation.",
       "Check absolute lift vs relative lift."
     ],
-    "ship": "A/B test analysis Python script and p-value result."
+    "ship": "A/B test analysis Python script and p-value result.",
+    "notebook": "https://colab.research.google.com"
   },
   {
-    "id": "s25",
+    "id": 30,
     "module": 3,
-    "sessionNumber": 5,
     "title": "Understanding P-Values, Type I & Type II Errors",
     "why": "Product managers often misunderstand p-values. As an analyst, you are the statistical guardian against false launches.",
     "learn": {
@@ -597,12 +717,12 @@
       "Type II error probability is beta (usually 20%, meaning 80% power).",
       "Never peek at results daily and stop the test the moment p < 0.05 (peeking problem)."
     ],
-    "ship": "Stakeholder A/B testing guide document."
+    "ship": "Stakeholder A/B testing guide document.",
+    "notebook": null
   },
   {
-    "id": "s26",
+    "id": 31,
     "module": 3,
-    "sessionNumber": 6,
     "title": "Sample Ratio Mismatch (SRM) & Guardrail Checks",
     "why": "If 50% traffic is assigned to Control and 50% to Treatment, but you get 52% vs 48%, your randomization is broken (SRM).",
     "learn": {
@@ -621,108 +741,36 @@
       "Always check SRM before analyzing conversion rates!",
       "If SRM is present, do not trust any conversion results."
     ],
-    "ship": "SRM validation script output."
+    "ship": "SRM validation script output.",
+    "notebook": "https://colab.research.google.com"
   },
   {
-    "id": "s27",
+    "id": 32,
     "module": 3,
-    "sessionNumber": 7,
-    "title": "Segment-Level Analysis & Simpson's Paradox",
-    "why": "A feature might look neutral overall, but perform amazingly for mobile users and terribly for desktop users (Simpson's Paradox).",
+    "title": "Module 3 Milestone: Python & Experimentation Showcase",
+    "why": "Bringing together Pandas EDA and A/B test statistical testing completes your analytical toolkit.",
     "learn": {
-      "title": "Simpson's Paradox in A/B Testing",
-      "url": "https://towardsdatascience.com/simpsons-paradox-and-how-to-avoid-it-in-a-b-testing-1a6f0592ef8c",
+      "title": "Analytics Notebook Presentation Standards",
+      "url": "https://www.dataquest.io/blog/jupyter-notebook-tips-tricks/",
       "verify": true
     },
     "do": [
-      "Slice experiment results by device type (Mobile vs Desktop).",
-      "Recalculate conversion lift within mobile users and desktop users separately.",
-      "Identify if segment results contradict overall aggregate results."
+      "Review your Python notebooks from sessions 21 to 31.",
+      "Ensure clean markdown headers and clear code comments.",
+      "Export summary artifacts."
     ],
-    "done": "Segment-level analysis script and Simpson's Paradox check completed.",
+    "done": "Module 3 Python artifacts finalized.",
     "hints": [
-      "Always check pre-segmentation of traffic across variants.",
-      "Groupby device_category and variant in your Pandas analysis script.",
-      "Document heterogeneous treatment effects."
+      "Test execution from top to bottom.",
+      "Verify charts render correctly.",
+      "Prepare for Flagship Projects in Module 4."
     ],
-    "ship": "Segment-level analysis table and notes."
+    "ship": "Module 3 milestone notebook portfolio link.",
+    "notebook": "https://colab.research.google.com"
   },
   {
-    "id": "s28",
-    "module": 3,
-    "sessionNumber": 8,
-    "title": "Designing a Checkout Flow Experiment Case Study",
-    "why": "Interviewers love asking: 'Design an A/B test for checkout payment failure rate.'",
-    "learn": {
-      "title": "Exponent Product Metrics Framework",
-      "url": "https://www.tryexponent.com/courses/product-management/product-metrics",
-      "verify": true
-    },
-    "do": [
-      "Define the business problem: Checkout failure rate is 8% due to UPI timeout.",
-      "Propose solution variant: Add auto-retry prompt and alternate gateway fallback.",
-      "Structure the complete experiment brief: Hypothesis, Primary Metric, Secondary Metrics, Sample Size, Guardrails."
-    ],
-    "done": "One-page checkout experiment brief drafted.",
-    "hints": [
-      "Structure your brief clearly: Objective -> Hypothesis -> Metrics -> Target Audience -> Duration.",
-      "Keep guardrail metrics front and center (e.g. payment gateway fees, checkout latency).",
-      "Be ready to defend why you chose specific metrics."
-    ],
-    "ship": "Checkout experiment case study brief document."
-  },
-  {
-    "id": "s29",
-    "module": 3,
-    "sessionNumber": 9,
-    "title": "Experimentation Results Dashboard Mockup",
-    "why": "Analysts build dashboards so product teams can monitor active tests without running manual scripts.",
-    "learn": {
-      "title": "Best Practices for Experiment Dashboards",
-      "url": "https://www.nngroup.com/articles/dashboard-design/",
-      "verify": true
-    },
-    "do": [
-      "Sketch or code a mockup layout for an experimentation results dashboard.",
-      "Include key components: Variant selector, Sample size counter, P-value indicator, Lift percentage chart.",
-      "Add a decision recommendation banner ('Ship', 'Iterate', 'Kill')."
-    ],
-    "done": "Dashboard mockup layout documented with key metric widgets.",
-    "hints": [
-      "Keep the top of the dashboard focused on the primary metric and decision verdict.",
-      "Use color coding (Green for statistically significant positive lift, Red for negative).",
-      "Include last updated timestamp."
-    ],
-    "ship": "Experiment dashboard wireframe or component layout."
-  },
-  {
-    "id": "s30",
-    "module": 3,
-    "sessionNumber": 10,
-    "title": "Module 3 Milestone: A/B Testing Analysis Report",
-    "why": "Synthesizing experiment design, z-tests, SRM checks, and business recommendations into a formal report creates portfolio asset #3.",
-    "learn": {
-      "title": "Writing Effective Experiment Reports",
-      "url": "https://netflixtechblog.com/a-b-testing-at-netflix-and-beyond-a9f24e12e106",
-      "verify": true
-    },
-    "do": [
-      "Compile sessions 21-29 into a comprehensive Markdown experimentation report.",
-      "Include executive summary, statistical analysis python code snippets, and business shipping recommendation.",
-      "Review for clarity and conciseness."
-    ],
-    "done": "Completed A/B testing analysis report saved as Markdown.",
-    "hints": [
-      "Start with the bottom line: Did the test win, and what was the projected annual revenue impact?",
-      "Keep technical statistical details in an appendix section.",
-      "Save report in your project repository."
-    ],
-    "ship": "Completed A/B testing analysis report markdown file."
-  },
-  {
-    "id": "s31",
+    "id": 33,
     "module": 4,
-    "sessionNumber": 1,
     "title": "Portfolio Piece 1: Designing the SaaS Growth & Retention Database",
     "why": "Your resume needs concrete portfolio proof. Portfolio Piece 1 is a complete SQL-powered SaaS metrics database.",
     "learn": {
@@ -741,12 +789,12 @@
       "Check that user IDs in subscription and event tables match user IDs in the users table.",
       "Keep synthetic data realistic (e.g. churned users stopping subscriptions)."
     ],
-    "ship": "SQL schema creation script (`schema.sql`)."
+    "ship": "SQL schema creation script (`schema.sql`).",
+    "notebook": null
   },
   {
-    "id": "s32",
+    "id": 34,
     "module": 4,
-    "sessionNumber": 2,
     "title": "Writing Core SaaS Metrics SQL Queries (MRR, Churn, ARPU)",
     "why": "SaaS leadership cares about Monthly Recurring Revenue (MRR), Churn Rate, and ARPU. You will write the master SQL queries for them.",
     "learn": {
@@ -765,12 +813,12 @@
       "Churn rate = (Subscribers lost in month / Subscribers at start of month) * 100.",
       "Test queries against edge cases (months with zero new users)."
     ],
-    "ship": "SaaS core metrics SQL queries script."
+    "ship": "SaaS core metrics SQL queries script.",
+    "notebook": null
   },
   {
-    "id": "s33",
+    "id": 35,
     "module": 4,
-    "sessionNumber": 3,
     "title": "Building SQL Views and Summary Tables",
     "why": "Instead of writing 50-line queries every time, you will create SQL VIEWS so dashboards can query summary tables instantly.",
     "learn": {
@@ -789,12 +837,12 @@
       "Test view by running `SELECT * FROM v_monthly_saas_kpis;`",
       "Ensure view updates automatically if underlying tables receive new rows."
     ],
-    "ship": "SQL view creation script."
+    "ship": "SQL view creation script.",
+    "notebook": null
   },
   {
-    "id": "s34",
+    "id": 36,
     "module": 4,
-    "sessionNumber": 4,
     "title": "Connecting SQL Database to Python for Visualizations",
     "why": "Bridging SQL data directly into Python allows you to generate professional visual dashboards automatically.",
     "learn": {
@@ -813,12 +861,12 @@
       "Check that column names match expected string keys.",
       "Save generated chart as `saas_mrr_growth.png`."
     ],
-    "ship": "Python script connecting SQL to charts + output image."
+    "ship": "Python script connecting SQL to charts + output image.",
+    "notebook": "https://colab.research.google.com"
   },
   {
-    "id": "s35",
+    "id": 37,
     "module": 4,
-    "sessionNumber": 5,
     "title": "Building Portfolio Piece 1 README & Documentation",
     "why": "Recruiters judge GitHub repos by their README. A great README explains the business context, schema, and key SQL insights.",
     "learn": {
@@ -837,36 +885,12 @@
       "Use Markdown code blocks for SQL queries.",
       "Keep formatting clean with bullet points and bold text."
     ],
-    "ship": "Completed `README.md` file for Portfolio Piece 1."
+    "ship": "Completed `README.md` file for Portfolio Piece 1.",
+    "notebook": null
   },
   {
-    "id": "s36",
+    "id": 38,
     "module": 4,
-    "sessionNumber": 6,
-    "title": "Hosting Portfolio Piece 1 on GitHub",
-    "why": "Public GitHub repositories are your proof-of-work. Having clean commit history shows professional engineering standards.",
-    "learn": {
-      "title": "Git & GitHub Quickstart",
-      "url": "https://docs.github.com/en/get-started/quickstart/hello-world",
-      "verify": true
-    },
-    "do": [
-      "Initialize git repository in your project folder (`git init`).",
-      "Add schema.sql, portfolio_queries.sql, analytics.ipynb, and README.md.",
-      "Commit changes with a clear message and push to a new public GitHub repo named `saas-growth-analytics`."
-    ],
-    "done": "Public GitHub repository live and accessible via URL.",
-    "hints": [
-      "Use `git status` before committing to verify files.",
-      "Commit message example: `feat: add SaaS SQL schema and MRR analysis queries`.",
-      "Verify the repository link opens correctly in an incognito window."
-    ],
-    "ship": "Public GitHub repository URL for Portfolio Piece 1."
-  },
-  {
-    "id": "s37",
-    "module": 4,
-    "sessionNumber": 7,
     "title": "Portfolio Piece 2: E-Commerce Funnel Audit & Drop-Off Analysis",
     "why": "Product analysts audit user funnels to find where revenue leaks. Portfolio Piece 2 is an audit deck solving this.",
     "learn": {
@@ -885,12 +909,12 @@
       "Identify which step has the highest absolute drop-off count.",
       "Estimate revenue impact if drop-off at that step is reduced by 5%."
     ],
-    "ship": "Funnel drop-off numbers and revenue impact calculation notes."
+    "ship": "Funnel drop-off numbers and revenue impact calculation notes.",
+    "notebook": null
   },
   {
-    "id": "s38",
+    "id": 39,
     "module": 4,
-    "sessionNumber": 8,
     "title": "Structuring the Funnel Audit Presentation Deck",
     "why": "Analytics insights must be communicated visually. You will structure a 5-slide recommendation deck.",
     "learn": {
@@ -911,12 +935,12 @@
       "Use bold metrics in bullet points (e.g., **₹12L monthly revenue lost** at payment screen).",
       "Keep text minimal—charts do the heavy lifting."
     ],
-    "ship": "Slide-by-slide outline for Portfolio Piece 2."
+    "ship": "Slide-by-slide outline for Portfolio Piece 2.",
+    "notebook": null
   },
   {
-    "id": "s39",
+    "id": 40,
     "module": 4,
-    "sessionNumber": 9,
     "title": "Portfolio Piece 3: A/B Test Case Study Post-Mortem",
     "why": "Demonstrating rigor in handling failed or successful experiments proves you can think like a senior growth analyst.",
     "learn": {
@@ -935,14 +959,38 @@
       "Explain the business trade-off clearly.",
       "Format cleanly in Markdown."
     ],
-    "ship": "Completed A/B test case study Markdown document."
+    "ship": "Completed A/B test case study Markdown document.",
+    "notebook": null
   },
   {
-    "id": "s40",
+    "id": 41,
     "module": 4,
-    "sessionNumber": 10,
+    "title": "Hosting Portfolio Pieces on GitHub & GitHub Pages",
+    "why": "Public GitHub repositories are your proof-of-work. Having clean commit history shows professional standards.",
+    "learn": {
+      "title": "Git & GitHub Quickstart",
+      "url": "https://docs.github.com/en/get-started/quickstart/hello-world",
+      "verify": true
+    },
+    "do": [
+      "Initialize git repository in your project folder (`git init`).",
+      "Add schema.sql, portfolio_queries.sql, analytics.ipynb, and README.md.",
+      "Commit changes with a clear message and push to a new public GitHub repo."
+    ],
+    "done": "Public GitHub repository live and accessible via URL.",
+    "hints": [
+      "Use `git status` before committing to verify files.",
+      "Commit message example: `feat: add SaaS SQL schema and analytics queries`.",
+      "Verify the repository link opens correctly."
+    ],
+    "ship": "Public GitHub repository URL for Portfolio projects.",
+    "notebook": null
+  },
+  {
+    "id": 42,
+    "module": 4,
     "title": "Module 4 Milestone: 3-Project Portfolio Hub Published",
-    "why": "A centralized portfolio hub links all 3 portfolio pieces (SaaS SQL DB, Funnel Audit Deck, A/B Test Case Study) in one clean place.",
+    "why": "A centralized portfolio hub links all 3 portfolio pieces in one clean place.",
     "learn": {
       "title": "GitHub Pages Quickstart for Portfolios",
       "url": "https://pages.github.com/",
@@ -955,16 +1003,16 @@
     ],
     "done": "Master portfolio hub published on GitHub and fully tested.",
     "hints": [
-      "Recruiters spend 10 seconds per profile—make sure your 3 projects are visible immediately at the top.",
-      "Include your email and LinkedIn link in the portfolio header.",
-      "Verify every single repository link works without 404 errors."
+      "Recruiters spend 10 seconds per profile—make sure your projects are visible immediately.",
+      "Include your email and LinkedIn link.",
+      "Verify every link works without 404 errors."
     ],
-    "ship": "Live URL of your published 3-project analytics portfolio."
+    "ship": "Live URL of your published 3-project analytics portfolio.",
+    "notebook": null
   },
   {
-    "id": "s41",
+    "id": 43,
     "module": 5,
-    "sessionNumber": 1,
     "title": "Deconstructing the Product/Growth Analytics Resume",
     "why": "Generic resumes get filtered out by ATS and recruiters. Analytics resumes must lead with impact metrics and technical tools.",
     "learn": {
@@ -983,12 +1031,12 @@
       "Good: 'Optimized SQL funnel queries analyzing 1M+ user events, identifying a 14% drop-off leak at checkout.'",
       "Keep resume strictly to 1 single page."
     ],
-    "ship": "Drafted XYZ resume bullets for your portfolio projects."
+    "ship": "Drafted XYZ resume bullets for your portfolio projects.",
+    "notebook": null
   },
   {
-    "id": "s42",
+    "id": 44,
     "module": 5,
-    "sessionNumber": 2,
     "title": "Injecting Portfolio Projects into Resume Experience",
     "why": "If you are a fresher with no prior formal internship, your portfolio projects ARE your work experience.",
     "learn": {
@@ -999,20 +1047,20 @@
     "do": [
       "Create a dedicated 'Selected Analytics Projects' section on your resume.",
       "List your SaaS SQL Database and Funnel Audit projects with GitHub links.",
-      "Include metrics achieved (e.g. 'Built SQL pipeline processing 100k+ rows', 'Analyzed A/B test with 95% statistical significance')."
+      "Include metrics achieved."
     ],
     "done": "Projects section integrated seamlessly into resume layout.",
     "hints": [
       "Hyperlink your GitHub project titles so recruiters can click and inspect code instantly.",
-      "Highlight tools used next to each project (SQL, DuckDB, Pandas, Seaborn, Statistics).",
+      "Highlight tools used next to each project.",
       "Proofread for zero typos."
     ],
-    "ship": "Updated resume project section draft."
+    "ship": "Updated resume project section draft.",
+    "notebook": null
   },
   {
-    "id": "s43",
+    "id": 45,
     "module": 5,
-    "sessionNumber": 3,
     "title": "Optimizing LinkedIn Profile for Analytics Recruiters",
     "why": "Recruiters and startup founders search LinkedIn daily using keywords like 'Product Analyst' and 'SQL'.",
     "learn": {
@@ -1021,22 +1069,22 @@
       "verify": true
     },
     "do": [
-      "Rewrite your LinkedIn headline to include target roles and core skills (e.g., 'Aspiring Product Analyst | SQL, Python, A/B Testing | Builder of SaaS Growth Models').",
+      "Rewrite your LinkedIn headline to include target roles and core skills.",
       "Craft a 3-sentence About section explaining your analytical background and portfolio.",
       "Add your 3 portfolio GitHub links to the Featured section."
     ],
     "done": "LinkedIn headline, About section, and Featured links optimized.",
     "hints": [
-      "Avoid vague buzzwords like 'synergy' or 'rockstar'. Use concrete skills.",
-      "Pin your best GitHub repository right at the top of your Featured section.",
+      "Avoid vague buzzwords. Use concrete skills.",
+      "Pin your best GitHub repository right at the top.",
       "Turn on 'Open to Work' for Product / Growth Analytics internships."
     ],
-    "ship": "Screenshot of your optimized LinkedIn headline & featured section."
+    "ship": "Screenshot of your optimized LinkedIn headline & featured section.",
+    "notebook": null
   },
   {
-    "id": "s44",
+    "id": 46,
     "module": 5,
-    "sessionNumber": 4,
     "title": "Building a Personal Notion / Markdown Portfolio Hub",
     "why": "Having a clean, readable web page or Notion portfolio makes sharing your work with founders dead simple.",
     "learn": {
@@ -1046,21 +1094,21 @@
     },
     "do": [
       "Build a simple 1-page portfolio index in Markdown or Notion.",
-      "Summarize who you are, what you build (SQL + Growth Analytics), and link your 3 projects with 2-line descriptions.",
+      "Summarize who you are, what you build, and link your 3 projects.",
       "Test all links."
     ],
     "done": "Personal analytics portfolio hub published and verified.",
     "hints": [
       "Keep design minimalist and fast-loading.",
-      "Make your email address and LinkedIn link clearly visible at the very top.",
-      "No complex animations needed—clean typography wins."
+      "Make your email address and LinkedIn link clearly visible.",
+      "No complex animations needed."
     ],
-    "ship": "URL of your personal portfolio hub."
+    "ship": "URL of your personal portfolio hub.",
+    "notebook": null
   },
   {
-    "id": "s45",
+    "id": 47,
     "module": 5,
-    "sessionNumber": 5,
     "title": "Resume Final Polish & ATS Compatibility Check",
     "why": "Applicant Tracking Systems (ATS) reject resumes with complex tables, graphics, or weird fonts. Plain text rules.",
     "learn": {
@@ -1070,45 +1118,45 @@
     },
     "do": [
       "Export your resume to clean PDF format.",
-      "Check that text is fully selectable (not an image scan).",
-      "Run an ATS keyword check for terms: SQL, Python, Pandas, A/B Testing, Funnel Analysis, Data Analysis."
+      "Check that text is fully selectable.",
+      "Run an ATS keyword check for terms: SQL, Python, Pandas, A/B Testing, Funnel Analysis."
     ],
     "done": "ATS-friendly PDF resume ready for outreach.",
     "hints": [
-      "Avoid multi-column tables and text boxes that confuse ATS parsers.",
-      "Use standard section headers: Experience, Projects, Skills, Education.",
+      "Avoid multi-column tables and text boxes.",
+      "Use standard section headers.",
       "Save file as `YourName_Product_Analyst_Resume.pdf`."
     ],
-    "ship": "Final ATS-optimized PDF resume file."
+    "ship": "Final ATS-optimized PDF resume file.",
+    "notebook": null
   },
   {
-    "id": "s46",
+    "id": 48,
     "module": 5,
-    "sessionNumber": 6,
     "title": "Mapping Target Startups & Analytics Ecosystem in India",
-    "why": "Mass applying on job portals fails. Targeting specific seed-to-Series B tech startups in Bangalore, Mumbai, NCR yields 10x higher response rates.",
+    "why": "Mass applying on job portals fails. Targeting specific seed-to-Series B tech startups in India yields 10x higher response rates.",
     "learn": {
       "title": "Top Indian Startup Ecosystem Trackers",
       "url": "https://tracxn.com/",
       "verify": true
     },
     "do": [
-      "Make a list of 25 fast-growing Indian tech startups (Fintech, Edtech, B2B SaaS, D2C).",
+      "Make a list of 25 fast-growing Indian tech startups.",
       "Identify whether they have product or growth teams.",
-      "Find the names of their Head of Growth, Lead Product Analyst, or Founders on LinkedIn."
+      "Find names of decision-makers on LinkedIn."
     ],
     "done": "Target company list of 25 startups with decision-maker names.",
     "hints": [
-      "Look for companies that recently raised Series A or B funding (they are actively hiring).",
-      "Use LinkedIn search: `Product Analyst [Company Name]` or `Head of Growth [City]`.",
+      "Look for companies that recently raised Series A or B funding.",
+      "Use LinkedIn search: `Product Analyst [Company Name]`.",
       "Record targets in a spreadsheet."
     ],
-    "ship": "Target company spreadsheet (25 startups + contacts)."
+    "ship": "Target company spreadsheet (25 startups + contacts).",
+    "notebook": null
   },
   {
-    "id": "s47",
+    "id": 49,
     "module": 5,
-    "sessionNumber": 7,
     "title": "Building the Internship Application CRM Tracker",
     "why": "Outreach is a numbers game. Without a CRM tracker, you will lose track of follow-ups and warm leads.",
     "learn": {
@@ -1118,69 +1166,20 @@
     },
     "do": [
       "Create a spreadsheet / CRM with columns: Company, Contact Name, Contact Role, Outreach Date, Status, Follow-up Date, Notes.",
-      "Populate your 25 target companies from the previous session.",
-      "Set up reminder workflow for follow-ups."
+      "Populate your 25 target companies.",
+      "Set up reminder workflow."
     ],
     "done": "Active CRM tracker set up and populated with 25 target leads.",
     "hints": [
       "Status stages: Not Contacted, Email Sent, Replied, Interviewing, Offer/Passed.",
-      "Keep tracker bookmarked for daily review.",
-      "Update status immediately after every outreach action."
+      "Keep tracker bookmarked for daily review."
     ],
-    "ship": "Screenshot or link of your internship CRM tracker."
+    "ship": "Screenshot or link of your internship CRM tracker.",
+    "notebook": null
   },
   {
-    "id": "s48",
+    "id": 50,
     "module": 5,
-    "sessionNumber": 8,
-    "title": "Crafting High-Response Cold Emails to Founders & Analytics Leads",
-    "why": "Generic 'Dear Sir, please give me internship' emails get deleted instantly. Short, value-first cold emails get replies.",
-    "learn": {
-      "title": "The Cold Email Framework That Gets Replies",
-      "url": "https://backlinko.com/hub/email/cold-email",
-      "verify": true
-    },
-    "do": [
-      "Write a 4-sentence cold email template: 1) Hook / why their product, 2) Your relevant SQL/analytics portfolio project, 3) Specific insight or audit idea you noticed in their product, 4) Low-friction CTA.",
-      "Review against length rule (under 120 words).",
-      "Test template on a peer."
-    ],
-    "done": "High-converting cold email template finalized.",
-    "hints": [
-      "Never attach heavy PDF resumes on first cold email unless asked—link your portfolio hub instead.",
-      "Make the email about how YOU can solve their data bottleneck, not about what you want.",
-      "Keep subject lines direct and engaging (e.g. 'Quick SQL funnel audit for [Company Name]')."
-    ],
-    "ship": "Finalized cold email template text."
-  },
-  {
-    "id": "s49",
-    "module": 5,
-    "sessionNumber": 9,
-    "title": "LinkedIn Direct Message & Warm Outreach Strategy",
-    "why": "Many startup founders check LinkedIn DMs more often than cold emails. A concise 3-line DM opens doors.",
-    "learn": {
-      "title": "Effective LinkedIn Networking for Freshers",
-      "url": "https://www.linkedin.com/business/talent/blog/acquisition/how-to-sourcers-use-linkedin-inmail",
-      "verify": true
-    },
-    "do": [
-      "Draft a 300-character LinkedIn connection request note linking your SaaS portfolio project.",
-      "Send connection requests to 5 target analytics leads without pitching immediately.",
-      "Follow up with the value insight once they accept."
-    ],
-    "done": "LinkedIn outreach message templates tested and ready.",
-    "hints": [
-      "Never send blank connection requests—always add a short polite note.",
-      "Keep it conversational: 'Hi [Name], loved your product's recent feature launch. Built a mock SQL cohort model for similar SaaS flows here: [Link]. Would love to follow your work!'",
-      "Never ask for a job in the first message."
-    ],
-    "ship": "LinkedIn DM template saved in notes."
-  },
-  {
-    "id": "s50",
-    "module": 5,
-    "sessionNumber": 10,
     "title": "Module 5 Milestone: Outreach Engine Armed & Ready",
     "why": "You now have a polished resume, 3 portfolio projects on GitHub, a target startup list, CRM, and cold email templates.",
     "learn": {
@@ -1190,21 +1189,19 @@
     },
     "do": [
       "Review your complete toolkit: Resume, GitHub Hub, CRM Tracker, Cold Email Templates.",
-      "Commit to a daily routine of sending 3 targeted outreach messages.",
-      "Simulate your daily outreach block in your calendar."
+      "Commit to a daily routine of sending 3 targeted outreach messages."
     ],
     "done": "Complete outreach toolkit fully assembled and verified.",
     "hints": [
       "Success in landing an internship is 80% volume and consistency.",
-      "Block 30 minutes every morning for outreach.",
-      "Celebrate every reply, whether positive or constructive."
+      "Block 30 minutes every morning for outreach."
     ],
-    "ship": "Outreach readiness checklist completed."
+    "ship": "Outreach readiness checklist completed.",
+    "notebook": null
   },
   {
-    "id": "s51",
+    "id": 51,
     "module": 6,
-    "sessionNumber": 1,
     "title": "SQL Technical Interview Prep: LeetCode Easy/Medium SQL",
     "why": "Product analyst interviews always feature a live SQL coding test. You must be able to write JOINs and Window Functions blindfolded.",
     "learn": {
@@ -1215,20 +1212,19 @@
     "do": [
       "Solve 3 classic SQL interview questions: 1) Second highest salary, 2) Department top three salaries, 3) Consecutive numbers.",
       "Write down the step-by-step logic for each query.",
-      "Time yourself to ensure you solve each within 10 minutes."
+      "Time yourself."
     ],
     "done": "3 SQL interview practice problems solved and verified.",
     "hints": [
       "Use subqueries or CTEs (`WITH ... AS`) to break complex problems into simple steps.",
-      "Watch out for NULL values in aggregations.",
-      "Always state your assumptions out loud during live coding."
+      "Watch out for NULL values in aggregations."
     ],
-    "ship": "SQL interview problem solutions script."
+    "ship": "SQL interview problem solutions script.",
+    "notebook": null
   },
   {
-    "id": "s52",
+    "id": 52,
     "module": 6,
-    "sessionNumber": 2,
     "title": "Product Sense & Metrics Interview Prep: 'DAU Dropped 15%'",
     "why": "The classic interview question: 'DAU dropped 15% yesterday. How would you investigate?' You need a structured framework.",
     "learn": {
@@ -1237,21 +1233,20 @@
       "verify": true
     },
     "do": [
-      "Learn the 4-step investigation framework: 1) Clarify metric & scope, 2) Check external factors (holidays, marketing campaigns), 3) Check internal factors (bugs, server outage, tracking drop), 4) Segment breakdown (platform, country, OS).",
-      "Practice answering the prompt out loud: 'DAU dropped 15% on Instagram yesterday'."
+      "Learn the 4-step investigation framework: Clarify, External factors, Internal factors, Segmentation.",
+      "Practice answering the prompt out loud."
     ],
     "done": "Metric drop investigation framework memorized and practiced.",
     "hints": [
       "First step is ALWAYS verify if it's a tracking bug before panicking!",
-      "Break down DAU into New Users vs Retained Users.",
-      "Structure your answer clearly with pauses for interviewer feedback."
+      "Break down DAU into New Users vs Retained Users."
     ],
-    "ship": "Metric investigation framework notes."
+    "ship": "Metric investigation framework notes.",
+    "notebook": null
   },
   {
-    "id": "s53",
+    "id": 53,
     "module": 6,
-    "sessionNumber": 3,
     "title": "Funnel Drop-Off Interview Case Study Prep",
     "why": "Interviewers will give you a funnel and ask: 'Conversion dropped at the payment step. What do you check?'",
     "learn": {
@@ -1261,20 +1256,19 @@
     },
     "do": [
       "Structure your funnel debugging approach: Error logs check, Payment gateway latency check, UI click heatmap review, Device/browser segmentation.",
-      "Draft a 2-minute mock response for a checkout funnel drop case study."
+      "Draft a 2-minute mock response."
     ],
     "done": "Funnel debugging case study response rehearsed.",
     "hints": [
-      "Check if a specific payment provider (e.g. Paytm / UPI) is throwing gateway timeouts.",
-      "Look at mobile app version crashes.",
-      "Propose an A/B test solution to fix the bottleneck."
+      "Check if a specific payment provider is throwing gateway timeouts.",
+      "Propose an A/B test solution."
     ],
-    "ship": "Funnel case study talking points notes."
+    "ship": "Funnel case study talking points notes.",
+    "notebook": null
   },
   {
-    "id": "s54",
+    "id": 54,
     "module": 6,
-    "sessionNumber": 4,
     "title": "Behavioral & Resume Walkthrough Mock Prep",
     "why": "You must be able to walk through your portfolio projects in 90 seconds when asked: 'Tell me about a time you analyzed data.'",
     "learn": {
@@ -1283,22 +1277,21 @@
       "verify": true
     },
     "do": [
-      "Draft STAR responses (Situation, Task, Action, Result) for your SaaS SQL project and Funnel Audit project.",
+      "Draft STAR responses for your SaaS SQL project and Funnel Audit project.",
       "Practice speaking your response out loud in under 90 seconds.",
-      "Focus heavily on the numeric Result (e.g. 'Identified 14% leak, projected ₹12L recovery')."
+      "Focus heavily on the numeric Result."
     ],
     "done": "STAR responses for portfolio projects written and rehearsed.",
     "hints": [
-      "Keep Situation and Task brief (20%). Spend 60% on Action (what YOU did with SQL/Python) and Result.",
-      "Always tie your answer back to business impact.",
-      "Record audio of yourself and listen back to eliminate filler words."
+      "Keep Situation and Task brief (20%). Spend 60% on Action and Result.",
+      "Always tie your answer back to business impact."
     ],
-    "ship": "STAR method project walkthrough script."
+    "ship": "STAR method project walkthrough script.",
+    "notebook": null
   },
   {
-    "id": "s55",
+    "id": 55,
     "module": 6,
-    "sessionNumber": 5,
     "title": "Handling Interview Rejections & Pivot Strategy",
     "why": "Job hunting involves rejections. Building emotional resilience and iterating on feedback is part of the growth loop.",
     "learn": {
@@ -1307,22 +1300,21 @@
       "verify": true
     },
     "do": [
-      "Review common reasons analysts fail interviews (poor SQL syntax speed, lack of business structure).",
+      "Review common reasons analysts fail interviews.",
       "Identify 1 weak spot to improve this week.",
-      "Refresh your outreach pipeline to ensure top-of-funnel activity remains high."
+      "Refresh your outreach pipeline."
     ],
     "done": "Interview feedback reflection log created.",
     "hints": [
-      "Treat job hunting like a sales funnel: 100 applications -> 10 replies -> 3 interviews -> 1 offer.",
-      "Never take rejections personally.",
-      "Always ask interviewers for feedback if rejected after final rounds."
+      "Treat job hunting like a sales funnel.",
+      "Never take rejections personally."
     ],
-    "ship": "Interview reflection and iteration checklist."
+    "ship": "Interview reflection and iteration checklist.",
+    "notebook": null
   },
   {
-    "id": "s56",
+    "id": 56,
     "module": 6,
-    "sessionNumber": 6,
     "title": "Live Outreach Execution Block 1 (First 5 Startups)",
     "why": "Theory without execution yields zero results. Today you send your first batch of 5 personalized cold emails / LinkedIn DMs.",
     "learn": {
@@ -1332,21 +1324,20 @@
     },
     "do": [
       "Select 5 target startups from your CRM tracker.",
-      "Customize your cold email/LinkedIn template with a specific product insight for each.",
+      "Customize your cold email/LinkedIn template with a specific product insight.",
       "Hit send and update your CRM status to 'Email Sent'."
     ],
     "done": "First 5 outreach messages successfully dispatched.",
     "hints": [
-      "Double-check recipient names and company names to avoid copy-paste errors.",
-      "Keep tone respectful, confident, and concise.",
-      "Log exact timestamp in your CRM."
+      "Double-check recipient names.",
+      "Keep tone respectful, confident, and concise."
     ],
-    "ship": "CRM update showing first 5 outreach messages sent."
+    "ship": "CRM update showing first 5 outreach messages sent.",
+    "notebook": null
   },
   {
-    "id": "s57",
+    "id": 57,
     "module": 6,
-    "sessionNumber": 7,
     "title": "Live Outreach Execution Block 2 (Next 5 Startups + Follow-up)",
     "why": "Most replies happen on the 2nd or 3rd follow-up email. Consistency compounds your response rate.",
     "learn": {
@@ -1362,15 +1353,14 @@
     "done": "Batch 2 outreach sent and follow-up cadence executed.",
     "hints": [
       "Follow up after 3 to 4 days if no response.",
-      "Keep follow-up extremely brief: 'Hi [Name], just bumping this up in case it got buried. Would love your thoughts on my SaaS SQL project!'",
-      "Keep spirits high."
+      "Keep follow-up extremely brief."
     ],
-    "ship": "CRM status log updated with batch 2 and follow-ups."
+    "ship": "CRM status log updated with batch 2 and follow-ups.",
+    "notebook": null
   },
   {
-    "id": "s58",
+    "id": 58,
     "module": 6,
-    "sessionNumber": 8,
     "title": "Mock Technical Interview Practice with Peer / AI",
     "why": "Simulating real pressure before the actual interview eliminates panic and sharpens your delivery.",
     "learn": {
@@ -1380,23 +1370,21 @@
     },
     "do": [
       "Run a 30-minute mock interview covering 1 SQL coding problem and 1 metric drop case study.",
-      "Time yourself and speak your thought process out loud.",
-      "Note areas where you stumbled and review solutions."
+      "Time yourself and speak your thought process out loud."
     ],
     "done": "Mock interview session completed with self-critique notes.",
     "hints": [
-      "Always clarify the question before writing code or frameworks.",
-      "Check edge cases in SQL (nulls, empty tables).",
-      "Smile and maintain a calm, collaborative tone."
+      "Always clarify the question before writing code.",
+      "Check edge cases."
     ],
-    "ship": "Mock interview self-critique notes."
+    "ship": "Mock interview self-critique notes.",
+    "notebook": null
   },
   {
-    "id": "s59",
+    "id": 59,
     "module": 6,
-    "sessionNumber": 9,
     "title": "Interview Pipeline Review & Optimization",
-    "why": "Analyzing your outreach conversion rate (Sent -> Reply -> Interview) lets you tweak your cold email hook if responses are low.",
+    "why": "Analyzing your outreach conversion rate lets you tweak your cold email hook if responses are low.",
     "learn": {
       "title": "Optimizing Cold Outreach Conversion Rates",
       "url": "https://blog.hubspot.com/sales/sales-pipeline-stages",
@@ -1404,21 +1392,20 @@
     },
     "do": [
       "Calculate your outreach reply rate from your CRM tracker.",
-      "If reply rate < 10%, tweak your cold email hook to be more product-specific.",
-      "Dispatch 5 additional outreach messages with the optimized template."
+      "If reply rate < 10%, tweak your cold email hook.",
+      "Dispatch 5 additional outreach messages."
     ],
     "done": "Outreach pipeline reviewed and template optimized.",
     "hints": [
       "A 10% to 20% reply rate is normal for well-targeted startup outreach.",
-      "Make sure your portfolio link is easy to click.",
-      "Keep pushing forward."
+      "Make sure your portfolio link is easy to click."
     ],
-    "ship": "Pipeline review metrics and optimized template."
+    "ship": "Pipeline review metrics and optimized template.",
+    "notebook": null
   },
   {
-    "id": "s60",
+    "id": 60,
     "module": 6,
-    "sessionNumber": 10,
     "title": "Launch Day: Complete 60 Sessions & Send First 10 Outreach Messages 🎉",
     "why": "You did it. 60 hours of relentless building, SQL querying, Python EDA, A/B testing, and portfolio creation. You are ready.",
     "learn": {
@@ -1433,10 +1420,10 @@
     ],
     "done": "All 60 sessions completed, portfolio published, internship outreach machine running.",
     "hints": [
-      "Take a moment to look back at Session 1—you've come a massive distance.",
-      "Keep building, keep querying, and keep showing up every single day.",
-      "You are officially ready for product and growth analytics internships."
+      "Take a moment to look back at Session 1.",
+      "Keep building, keep querying, and keep showing up every single day."
     ],
-    "ship": "Show Up Product Completion Certificate & Celebration Badge 🚀"
+    "ship": "Show Up Product Completion Certificate & Celebration Badge 🚀",
+    "notebook": null
   }
 ]

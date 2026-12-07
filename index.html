@@ -11,6 +11,17 @@
 </head>
 <body>
 
+  <!-- Access Gate Overlay -->
+  <div id="access-gate-overlay" class="access-gate-overlay">
+    <div class="access-gate-card">
+      <h2>Show Up Access Gate</h2>
+      <p>Enter your purchase access code (sent to your email after buying) to unlock the 60-session learning path.</p>
+      <input type="text" id="access-input" class="access-input" placeholder="e.g. SHOWUP99" autocomplete="off" />
+      <button id="access-submit-btn" class="primary" style="width: 100%;">Unlock Learning Path</button>
+      <div id="access-error" style="color: #dc2626; font-size: 0.85rem; margin-top: 10px;"></div>
+    </div>
+  </div>
+
   <header>
     <div class="brand-area">
       <div class="brand">Show Up <span class="highlight-badge">₹99</span></div>
@@ -20,6 +31,14 @@
       <button id="export-import-btn" title="Backup or Restore Progress">Sync / Backup</button>
     </div>
   </header>
+
+  <!-- Navigation Tabs -->
+  <div class="nav-tabs">
+    <button id="tab-today" class="nav-tab active">Today's Session</button>
+    <button id="tab-roadmap" class="nav-tab">Full Roadmap (60)</button>
+    <button id="tab-templates" class="nav-tab">Templates & Frameworks</button>
+    <button id="tab-help" class="nav-tab">Help & Guide</button>
+  </div>
 
   <!-- Progress Bar & Current Streak -->
   <div class="progress-container">
@@ -32,79 +51,145 @@
     </div>
   </div>
 
-  <!-- Session Navigation / Switcher -->
-  <div class="session-nav-bar">
-    <select id="session-select" aria-label="Select Session">
-      <option value="">Loading sessions...</option>
-    </select>
-    <div style="display: flex; gap: 8px;">
-      <button id="prev-btn">← Prev</button>
-      <button id="today-btn" class="primary">Today's Session</button>
-      <button id="next-btn">Next →</button>
+  <!-- TODAY VIEW -->
+  <div id="view-today" class="today-container">
+    <!-- Session Navigation / Switcher -->
+    <div class="session-nav-bar">
+      <select id="session-select" aria-label="Select Session">
+        <option value="">Loading sessions...</option>
+      </select>
+      <div style="display: flex; gap: 8px;">
+        <button id="prev-btn">← Prev</button>
+        <button id="today-btn" class="primary">Today</button>
+        <button id="next-btn">Next →</button>
+      </div>
+    </div>
+
+    <!-- Main Session Card -->
+    <main id="session-card" class="card">
+      <div class="session-header">
+        <span id="session-module-tag" class="session-module-tag">Module 1 • Session 1</span>
+        <h1 id="session-title" class="session-title">Loading Session...</h1>
+      </div>
+
+      <!-- Why this matters -->
+      <div id="why-box" class="why-box">
+        <strong>Why this matters:</strong> <span id="session-why">...</span>
+      </div>
+
+      <!-- Learn Section -->
+      <div style="margin-bottom: 20px;">
+        <div class="section-title">📖 Learn (15 mins)</div>
+        <div class="learn-box">
+          <div class="learn-info">
+            <div id="learn-title" class="learn-title">Resource Title</div>
+            <a id="learn-link" href="#" target="_blank" rel="noopener" class="learn-link">Open reading / search query →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notebook / Colab Link (if applicable) -->
+      <div id="notebook-section" style="display: none;">
+        <a id="notebook-link" href="#" target="_blank" rel="noopener" class="notebook-link">
+          <span>📓 Open Colab / Practice Notebook</span>
+          <span>Open →</span>
+        </a>
+      </div>
+
+      <!-- Do Section (Steps) -->
+      <div style="margin-bottom: 20px;">
+        <div class="section-title">⚡ Do (35 mins)</div>
+        <ul id="steps-list" class="steps-list">
+          <!-- Dynamically populated steps -->
+        </ul>
+      </div>
+
+      <!-- Timer Widget -->
+      <div class="timer-widget">
+        <div>
+          <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted);">FOCUS TIMER (35 MINS)</div>
+          <div id="timer-display" class="timer-display">35:00</div>
+        </div>
+        <div class="timer-actions">
+          <button id="timer-toggle-btn" class="primary">Start Timer</button>
+          <button id="timer-reset-btn">Reset</button>
+        </div>
+      </div>
+
+      <!-- Definition of Done -->
+      <div id="done-box" class="done-box">
+        <strong>Definition of Done:</strong> <span id="session-done">...</span>
+      </div>
+
+      <!-- Hints (3-Step Ladder) -->
+      <div class="hints-container">
+        <div id="hints-header" class="hints-header">
+          <span>💡 Stuck? Open 3-Step Hint Ladder</span>
+          <span id="hints-toggle-icon">▼</span>
+        </div>
+        <div id="hints-content" class="hints-content">
+          <div id="hint-1" class="hint-step"><strong>Hint 1:</strong> ...</div>
+          <div id="hint-2" class="hint-step"><strong>Hint 2:</strong> ...</div>
+          <div id="hint-3" class="hint-step"><strong>Full Answer / Guide:</strong> ...</div>
+        </div>
+      </div>
+
+      <!-- What to Ship -->
+      <div class="ship-box">
+        <div class="ship-title">📦 Ship to Portfolio</div>
+        <div id="ship-desc" class="ship-desc">...</div>
+      </div>
+
+      <!-- Session Completion & Navigation Footer -->
+      <div class="session-footer-actions">
+        <button id="mark-complete-btn" class="primary">Mark Session Complete 🎉</button>
+        <button id="random-session-btn">🎲 Random Session</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- ROADMAP VIEW -->
+  <div id="view-roadmap" class="roadmap-container">
+    <div class="card">
+      <h2>Complete Curriculum Roadmap (60 Sessions)</h2>
+      <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px;">
+        Click any session below to jump straight to it. Completed sessions are marked with ✓.
+      </p>
+    </div>
+    <div id="roadmap-modules">
+      <!-- Dynamically populated module groups -->
     </div>
   </div>
 
-  <!-- Main Session Card -->
-  <main id="session-card" class="card">
-    <div class="session-header">
-      <span id="session-module-tag" class="session-module-tag">Module 1 • Session 1</span>
-      <h1 id="session-title" class="session-title">Loading Session...</h1>
+  <!-- TEMPLATES VIEW -->
+  <div id="view-templates" class="templates-container">
+    <div class="card" style="margin-bottom: 20px;">
+      <h2>Analytics & Growth Templates</h2>
+      <p style="font-size: 0.9rem; color: var(--text-muted);">
+        Ready-to-use frameworks, copy-paste templates, and outreach messages for your portfolio, resume, and interviews. Click <strong>Copy</strong> on any template to copy it to your clipboard.
+      </p>
     </div>
+    <div id="templates-list">
+      <!-- Dynamically populated templates -->
+    </div>
+  </div>
 
-    <!-- Why this matters -->
-    <div id="why-box" class="why-box">
-      <strong>Why this matters:</strong> <span id="session-why">...</span>
+  <!-- HELP VIEW -->
+  <div id="view-help" class="help-container">
+    <div class="help-card">
+      <h3>How Show Up Works</h3>
+      <p>Show Up is designed with zero decision fatigue for Indian students and freshers. You see one screen ("Today's Session"), and you only have to show up for about 60 minutes a day.</p>
+      <p>No backend servers or logins required. All your progress, completed sessions, step checkboxes, and streaks are securely stored in your browser's <code>localStorage</code>.</p>
     </div>
-
-    <!-- Learn Section -->
-    <div style="margin-bottom: 20px;">
-      <div class="section-title">📖 Learn (15 mins)</div>
-      <div class="learn-box">
-        <div class="learn-info">
-          <div id="learn-title" class="learn-title">Resource Title</div>
-          <a id="learn-link" href="#" target="_blank" rel="noopener" class="learn-link">Open reading / search query →</a>
-        </div>
-      </div>
+    <div class="help-card">
+      <h3>Syncing Across Devices</h3>
+      <p>Because progress is saved locally, you can use the <strong>Sync / Backup</strong> button in the top right header to export your progress JSON code or restore it on another device.</p>
     </div>
-
-    <!-- Do Section (Steps) -->
-    <div style="margin-bottom: 20px;">
-      <div class="section-title">⚡ Do (35 mins)</div>
-      <ul id="steps-list" class="steps-list">
-        <!-- Dynamically populated steps -->
-      </ul>
+    <div class="help-card">
+      <h3>Access Code</h3>
+      <p>Your access is gated by access code <code>SHOWUP99</code> (defined upon purchase). If you clear browser data, simply re-enter your access code.</p>
     </div>
-
-    <!-- Definition of Done -->
-    <div id="done-box" class="done-box">
-      <strong>Definition of Done:</strong> <span id="session-done">...</span>
-    </div>
-
-    <!-- Hints (3-Step Ladder) -->
-    <div class="hints-container">
-      <div id="hints-header" class="hints-header">
-        <span>💡 Stuck? Open 3-Step Hint Ladder</span>
-        <span id="hints-toggle-icon">▼</span>
-      </div>
-      <div id="hints-content" class="hints-content">
-        <div id="hint-1" class="hint-step"><strong>Step 1:</strong> ...</div>
-        <div id="hint-2" class="hint-step"><strong>Step 2:</strong> ...</div>
-        <div id="hint-3" class="hint-step"><strong>Step 3:</strong> ...</div>
-      </div>
-    </div>
-
-    <!-- What to Ship -->
-    <div class="ship-box">
-      <div class="ship-title">📦 Ship to Portfolio</div>
-      <div id="ship-desc" class="ship-desc">...</div>
-    </div>
-
-    <!-- Session Completion & Navigation Footer -->
-    <div class="session-footer-actions">
-      <button id="mark-complete-btn" class="primary">Mark Session Complete 🎉</button>
-      <button id="random-session-btn">🎲 Random Session</button>
-    </div>
-  </main>
+  </div>
 
   <!-- Export/Import Modal -->
   <div id="modal-overlay" class="modal-overlay">
